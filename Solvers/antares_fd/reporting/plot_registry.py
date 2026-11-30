@@ -33,7 +33,8 @@ def _get_flight_events(metrics: FlightMetrics) -> List[tuple[float, str]]:
         if metrics.main_event.lag > 0.05:
             events.append((metrics.main_event.deploy_time, f"{metrics.main_event.name} Open"))
 
-    events.append((metrics.flight_duration, "Touchdown"))
+    if metrics.events.touchdown is not None:
+        events.append((metrics.events.touchdown.time, "Touchdown"))
     events.sort(key=lambda x: x[0])
     return events
 
@@ -74,8 +75,7 @@ def generate_mass_and_propulsion_chart(metrics: FlightMetrics, output_path: Path
     prop_vals = np.maximum(0.0, mass_vals - metrics.burnout_mass)
     tw_vals = thrust_vals / (mass_vals * g0)
 
-    dt = np.diff(t_eval, prepend=0)
-    cum_impulse = np.cumsum(thrust_vals * dt)
+    cum_impulse = np.r_[0.0, np.cumsum(.5 * (thrust_vals[1:] + thrust_vals[:-1]) * np.diff(t_eval))]
 
     fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(7.5, 5.2), sharex=True)
 
@@ -221,7 +221,10 @@ def generate_propulsion_and_loads_chart(metrics: FlightMetrics, output_path: Pat
     _add_event_lines(ax1, events, metrics.apogee_time * 1.1)
 
     # 2. Aerodynamic Bending Moment (Q * alpha)
-    post_rail_mask = (ts.time >= metrics.rail_exit_time) & (ts.time <= metrics.apogee_time * 1.1)
+    window = metrics.aero_analysis_window
+    post_rail_mask = ((ts.time >= metrics.rail_exit_time) & (ts.time <= metrics.apogee_time)
+                      & (ts.dynamic_pressure >= window.get("minimum_dynamic_pressure_pa", 0))
+                      & (ts.speed >= window.get("minimum_speed_mps", 0)))
     t_post = ts.time[post_rail_mask]
     qa_post = (ts.q_alpha[post_rail_mask]) / 1000.0  # kPa*deg
 
@@ -272,27 +275,34 @@ def generate_stability_and_attitude_chart(metrics: FlightMetrics, output_path: P
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.5, 5.0), sharex=True)
 
-    ax1.plot(t_eval, cp_vals, color="#DC2626", linewidth=1.6, label="Center of Pressure (CP)")
-    ax1.plot(t_eval, cg_vals, color="#2563EB", linewidth=1.6, label="Center of Gravity (CG)")
+    ax1.plot(t_eval, cp_vals, color="#DC2626", linewidth=1.6, label="CP no Mach do voo")
+    ax1.plot(t_eval, cg_vals, color="#2563EB", linewidth=1.6, label="Centro de gravidade (CG)")
+    if metrics.cp_zero_mach_m is not None:
+        ax1.axhline(metrics.cp_zero_mach_m, color="#64748B", ls=":", label="CP de referência (Mach = 0)")
     ax1.fill_between(t_eval, cg_vals, cp_vals, color="#10B981", alpha=0.15, label="Static Margin Span (CG -> CP)")
-    ax1.set_ylabel("Position from Nose (m)")
+    ax1.set_ylabel("Model Longitudinal Position (m)")
     ax1.set_xlim(0, t_cutoff)
     ax1.legend(loc="upper right", fontsize=7.5)
-    ax1.set_title("Static Stability Envelope & Aerodynamic Center Migration", fontsize=9.5)
+    ax1.set_title("Estabilidade: referência em Mach zero e variação durante o voo", fontsize=9.5)
     _add_event_lines(ax1, events, t_cutoff)
 
     sm_vals = ts.static_margin[mask]
 
-    ax2.plot(t_eval, sm_vals, color="#059669", linewidth=1.6, label="Static Margin (cal)")
-    ax2.axhspan(1.5, 3.5, color="#10B981", alpha=0.15, label="Preferred Range (1.5 - 3.5 cal)")
-    ax2.axhline(1.0, color="#DC2626", linestyle="--", linewidth=1.1, label="Min Stability Limit (1.0 cal)")
+    ax2.plot(t_eval, sm_vals, color="#059669", linewidth=1.6, label="Margem de referência (Mach = 0)")
+    margins = [sm_vals]
+    if metrics.reference_diameter_m and metrics.coordinate_system_orientation in {"nose_to_tail", "tail_to_nose"}:
+        sign = -1 if metrics.coordinate_system_orientation == "nose_to_tail" else 1
+        flight_margin = sign * (cg_vals - cp_vals) / metrics.reference_diameter_m
+        ax2.plot(t_eval, flight_margin, color="#2563EB", lw=1.4, ls="--", label="Margem no Mach do voo")
+        margins.append(flight_margin)
+    ax2.axhline(0.0, color="#DC2626", linestyle="--", linewidth=1.1, label="Zero Static Margin")
 
     sm_mq = metrics.static_margin_max_q
     t_mq = metrics.max_q_time
     if sm_mq:
         ax2.plot(t_mq, sm_mq, marker="s", color="#D97706", markersize=6)
         ax2.annotate(
-            f"SM at Max-Q: {sm_mq:.2f} cal\n(t = {t_mq:.1f} s)",
+            f"Referência em Max-Q: {sm_mq:.2f} cal\n(t = {t_mq:.1f} s)",
             xy=(t_mq, sm_mq),
             xytext=(t_mq + 1.2, sm_mq - 0.5),
             arrowprops=dict(facecolor="#D97706", shrink=0.08, width=1, headwidth=4),
@@ -301,7 +311,7 @@ def generate_stability_and_attitude_chart(metrics: FlightMetrics, output_path: P
 
     ax2.set_ylabel("Static Margin (cal)", color="#059669")
     ax2.set_xlabel("Time (s)")
-    ax2.set_ylim(0, max(5.0, float(np.max(sm_vals)) + 0.5))
+    ax2.set_ylim(min(-0.5, float(np.min(margins)) - 0.5), max(1.0, float(np.max(margins)) + 0.5))
     ax2.legend(loc="upper right", fontsize=7.5)
     _add_event_lines(ax2, events, t_cutoff)
 
@@ -365,7 +375,7 @@ def generate_full_atmosphere_chart(metrics: FlightMetrics, output_path: Path) ->
     ax4.axis("equal")
     ax4.legend(loc="upper right", fontsize=7)
 
-    fig.suptitle("MAGI High-Fidelity Atmospheric Environmental Profile", fontsize=10.5, y=0.99)
+    fig.suptitle(f"Atmospheric Profile: {metrics.environment_type} · {atm.coverage_status}", fontsize=10.5, y=0.99)
     fig.tight_layout()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     save_figure(fig, output_path)
@@ -400,11 +410,10 @@ def generate_recovery_descent_chart(metrics: FlightMetrics, output_path: Path) -
     ax1.legend(loc="upper right", fontsize=7.5)
     _add_event_lines(ax1, events)
 
-    # 2. Sink rate (|Vz|)
-    vz_vals = np.abs(ts.velocity_z[descent_mask])
-    ax2.plot(t_eval, vz_vals, color="#B45309", linewidth=1.5, label="Descent Sink Rate |Vz| (m/s)")
-    ax2.axhline(8.0, color="#10B981", linestyle="--", linewidth=1.1, label="Safe Touchdown Limit (≤ 8.0 m/s)")
-    ax2.set_ylabel("Descent Speed (m/s)")
+    vz_vals = ts.velocity_z[descent_mask]
+    ax2.plot(t_eval, vz_vals, color="#B45309", linewidth=1.5, label="Vertical Velocity (+ upward)")
+    ax2.axhline(0.0, color="#64748B", linestyle=":", linewidth=1.0)
+    ax2.set_ylabel("Vertical Velocity (m/s)")
     ax2.set_xlabel("Time (s)")
     ax2.legend(loc="upper right", fontsize=7.5)
     _add_event_lines(ax2, events)

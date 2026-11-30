@@ -1,0 +1,4 @@
+notes: População de sementes; a análise usa os parâmetros efetivamente sorteados pelo
+  RocketPy, registrados em rocketpy_*. As distribuições de teste estão em monte_carlo.yaml.
+schema_version: 1
+uncertainties: {}

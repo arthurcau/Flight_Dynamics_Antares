@@ -127,11 +127,17 @@ def test_mc_cli_marks_single_nominal_campaign_complete(tmp_path, monkeypatch):
     monkeypatch.setattr("antares_fd.simulation.scenarios.scenario_ids", lambda _config: ("nominal",))
     monkeypatch.setattr("antares_fd.simulation.uq_campaign.StochasticScenarioCampaign", FakeCampaign)
     monkeypatch.setattr(cli, "_run_script", lambda _project_dir: None)
+    # O executor fictício deste teste só verifica estados da CLI. Os arquivos
+    # reais e as figuras são exercitados em integration/test_platform_execution.py
+    # e integration/test_postprocess_exports.py.
+    rendered = []
+    monkeypatch.setattr("antares_fd.reporting.postprocess.postprocess_scenarios", rendered.append)
 
     assert cli.main(["--repo-root", str(tmp_path), "mc", "fixture", "--profile", "debug"]) == 0
     assert [status for status, _ in writes] == ["SAMPLING", "COMPLETE"]
     assert writes[-1][1]["paired_comparison"] is None
     assert writes[-1][1]["scenario_summaries"] == {"nominal": {"status": "COMPLETE"}}
+    assert rendered == [tmp_path / "Projetos/fixture/Resultados/campaign"]
 
 
 def test_mc_cli_writes_failed_manifest_if_sampling_fails(tmp_path, monkeypatch):

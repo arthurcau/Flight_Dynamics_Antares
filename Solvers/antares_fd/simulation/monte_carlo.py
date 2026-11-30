@@ -671,6 +671,7 @@ def execute_monte_carlo(config, project_dir, *, workspace_root=None, archive_atm
                         output_records=list(getattr(mc, "outputs_log", [])),
                         input_records=list(getattr(mc, "inputs_log", [])),
                         failure_records=[],
+                        render_plots=False,
                     )
                     if interim["convergence"].get("required_metrics_converged"):
                         break

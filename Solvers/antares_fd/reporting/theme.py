@@ -37,6 +37,26 @@ STATUS_INFO_FG = colors.HexColor("#075985")
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate
 from pathlib import Path
+from contextlib import contextmanager
+from contextvars import ContextVar
+
+
+_EXPORT = ContextVar("publication_export", default=None)
+
+
+@contextmanager
+def publication_exports(label: str):
+    """Exporte cada figura do bloco em PNG 300 dpi, SVG e PDF.
+
+    O contexto local preserva o comportamento dos relatórios legados. A faixa
+    inferior identifica a execução e a origem simulada, inclusive nas cópias
+    vetoriais. O estado anterior é restaurado mesmo se a exportação falhar.
+    """
+    token = _EXPORT.set(label)
+    try:
+        yield
+    finally:
+        _EXPORT.reset(token)
 
 
 def save_figure(fig, output_path: Path, preview: bool = True) -> Path:
@@ -48,6 +68,12 @@ def save_figure(fig, output_path: Path, preview: bool = True) -> Path:
     output_path = Path(output_path)
     pdf_path = output_path if output_path.suffix.lower() == ".pdf" else output_path.with_suffix(".pdf")
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    label = _EXPORT.get()
+    if label is not None:
+        fig.text(0.01, -0.015, label, fontsize=7, color="#475569", transform=fig.transFigure)
+        for suffix in ("pdf", "svg", "png"):
+            fig.savefig(output_path.with_suffix("." + suffix), format=suffix, dpi=300, bbox_inches="tight")
+        return pdf_path
     fig.savefig(pdf_path, format="pdf", bbox_inches="tight")
     if preview and output_path.suffix.lower() != ".pdf":
         fig.savefig(output_path, format="png", dpi=160, bbox_inches="tight")

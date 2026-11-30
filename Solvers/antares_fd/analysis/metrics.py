@@ -89,7 +89,8 @@ def extract_flight_metrics(flight: Any, config: Optional[Any] = None, project_di
     ts_thrust = np.array([motor.thrust(t) if t <= t_burnout else 0.0 for t in t_eval])
     ts_mass = np.array([rocket.total_mass(t) for t in t_eval])
     ts_cg = np.array([rocket.center_of_mass(t) for t in t_eval])
-    ts_cp = np.array([rocket.cp_position(t) for t in t_eval])
+    # RocketPy cp_position has Mach as its independent variable, not time.
+    ts_cp = np.array([rocket.cp_position(mach) for mach in ts_mach])
 
     # Angular properties
     ts_w1 = np.array([flight.w1(t) if hasattr(flight, 'w1') else 0.0 for t in t_eval])
@@ -200,6 +201,18 @@ def extract_flight_metrics(flight: Any, config: Optional[Any] = None, project_di
         t_eval_main = min(main_evt.deploy_time + 8.0, t_final - 0.5)
         if t_eval_main > main_evt.deploy_time:
             main_evt = ParachuteEvent(**{**main_evt.__dict__, "steady_sink_rate": float(abs(flight.vz(t_eval_main)))})
+
+    def inflation_event(event):
+        """Amostre o estado no instante de abertura, sem extrapolar o voo.
+
+        O evento de comando conserva seus próprios valores. Uma abertura após
+        o fim da integração não é apresentada como se tivesse ocorrido.
+        """
+        if event is None or not t_eval[0] <= event.deploy_time <= t_final:
+            return None
+        time = event.deploy_time
+        return EventRecord(event.name + " inflation", time, float(flight.z(time) - elev),
+                           float(flight.dynamic_pressure(time)), float(flight.speed(time)))
 
     # RocketPy's vertical velocity is signed (downward is negative).  The
     # engineering touchdown speed and energy use positive magnitude.
@@ -347,9 +360,12 @@ def extract_flight_metrics(flight: Any, config: Optional[Any] = None, project_di
             burnout=EventRecord("Burnout", t_burnout, float(flight.z(t_burnout) - elev), float(flight.dynamic_pressure(t_burnout)), float(flight.speed(t_burnout))),
             apogee=EventRecord("Apogee", t_apogee, apogee_agl, float(flight.dynamic_pressure(t_apogee)), float(flight.speed(t_apogee))),
             drogue_trigger=drogue_evt,
-            drogue_inflation=EventRecord("Drogue inflation", drogue_evt.deploy_time, drogue_evt.altitude_agl, drogue_evt.dynamic_pressure, drogue_evt.speed) if drogue_evt else None,
+            drogue_inflation=inflation_event(drogue_evt),
             main_trigger=main_evt,
-            main_inflation=EventRecord("Main inflation", main_evt.deploy_time, main_evt.altitude_agl, main_evt.dynamic_pressure, main_evt.speed) if main_evt else None,
+            main_inflation=inflation_event(main_evt),
             touchdown=EventRecord("Touchdown", t_final, 0.0, float(flight.dynamic_pressure(t_final)), v_impact),
-        )
+        ),
+        cp_zero_mach_m=float(rocket.cp_position(0.0)),
+        reference_diameter_m=2 * float(rocket.radius) if hasattr(rocket, "radius") else None,
+        coordinate_system_orientation=getattr(rocket, "coordinate_system_orientation", None),
     )

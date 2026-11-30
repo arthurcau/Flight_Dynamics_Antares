@@ -295,6 +295,9 @@ def _execute_reference_products(
         if field.name not in {"timeseries", "atmosphere", "validation"}
     }
     write_json_atomic(scalar_metrics, stage / "flight_metrics.json")
+    from antares_fd.reporting.postprocess import postprocess_flight
+    postprocess_flight(metrics, stage, label=f"{project_dir.name} · {variant.id} · REFERENCE_ONLY",
+                       atmosphere=atmosphere)
     try:
         rocketpy_version = importlib.metadata.version("rocketpy")
     except importlib.metadata.PackageNotFoundError:
@@ -321,6 +324,10 @@ def _execute_reference_products(
             for name in ("simulated_timeseries.parquet", "atmosphere_profile.parquet", "flight_metrics.json")
         },
     }
+    manifest["output_hashes"].update({
+        path.relative_to(stage).as_posix(): _sha256(path)
+        for path in (stage / "plots").rglob("*") if path.is_file()
+    })
     write_json_atomic(manifest, stage / "manifest.json")
     return manifest, flight
 

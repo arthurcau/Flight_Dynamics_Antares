@@ -262,6 +262,7 @@ def finalize_campaign_analysis(
     output_records: list[dict[str, Any]] | None = None,
     input_records: list[dict[str, Any]] | None = None,
     failure_records: list[dict[str, Any]] | None = None,
+    *, render_plots: bool = True,
 ) -> dict[str, Any]:
     """Build all cheap statistical artifacts from saved scalar data."""
     samples = pd.read_parquet(campaign.samples_path) if campaign.samples_path.exists() else pd.DataFrame()
@@ -432,7 +433,9 @@ def finalize_campaign_analysis(
                     )
                     for key in ("p05", "p50", "p95")
                 }
-    _write_plot_artifacts(campaign.path / "plots", outputs, convergence, sensitivity, compliance)
+    if render_plots:
+        from antares_fd.reporting.postprocess import postprocess_campaign
+        postprocess_campaign(campaign.path)
     write_json_atomic({
         "campaign_id": campaign.campaign_id,
         "input_table_bytes": campaign.samples_path.stat().st_size if campaign.samples_path.exists() else 0,
@@ -446,94 +449,3 @@ def finalize_campaign_analysis(
     write_json_atomic(summary, campaign.path / "summary.json")
     campaign.write_manifest(summary["status"], samples, {"successful_samples": len(outputs), "failed_samples": len(failures), "warnings": warnings})
     return summary
-
-
-def _write_plot_artifacts(directory: Path, outputs: pd.DataFrame, convergence: pd.DataFrame, sensitivity: pd.DataFrame, compliance: pd.DataFrame) -> None:
-    """Create a small, fixed set of review plots from canonical tables."""
-    if outputs.empty:
-        return
-    try:
-        import matplotlib.pyplot as plt
-        from antares_fd.reporting.theme import save_figure
-    except ImportError:
-        return
-    directory.mkdir(parents=True, exist_ok=True)
-    if "apogee_agl" in outputs:
-        fig, axis = plt.subplots(figsize=(7, 4))
-        values = pd.to_numeric(outputs["apogee_agl"], errors="coerce").dropna()
-        axis.hist(values, bins=30, color="#2563eb", alpha=0.8)
-        axis.axvline(values.quantile(0.05), color="#dc2626", linestyle="--", label="P05")
-        axis.axvline(values.quantile(0.50), color="#111827", linestyle="-", label="P50")
-        axis.axvline(values.quantile(0.95), color="#dc2626", linestyle="--", label="P95")
-        axis.set(xlabel="Apogee AGL (m)", ylabel="Cases", title="Apogee distribution")
-        axis.legend(); fig.tight_layout(); save_figure(fig, directory / "apogee_distribution.pdf", preview=False); plt.close(fig)
-    if {"landing_east", "landing_north"}.issubset(outputs.columns):
-        fig, axis = plt.subplots(figsize=(7, 5))
-        axis.scatter(outputs["landing_east"], outputs["landing_north"], s=8, alpha=0.35)
-        axis.scatter([0], [0], marker="*", color="black")
-        axis.set(xlabel="East (m)", ylabel="North (m)", title="Landing dispersion")
-        axis.axis("equal"); fig.tight_layout(); save_figure(fig, directory / "landing_dispersion.pdf", preview=False); plt.close(fig)
-        surface = empirical_landing_surface(outputs, bins=min(40, max(4, int(np.sqrt(len(outputs))))))
-        if surface.get("status") == "AVAILABLE":
-            east = np.asarray(surface["east_edges"]); north = np.asarray(surface["north_edges"]); density = np.asarray(surface["density"]).T
-            fig, axis = plt.subplots(figsize=(7, 5))
-            mesh = axis.pcolormesh(east, north, density, shading="auto", cmap="viridis")
-            fig.colorbar(mesh, ax=axis, label="Probability density (1/m²)")
-            axis.set(xlabel="East (m)", ylabel="North (m)", title="Empirical landing probability density")
-            axis.axis("equal"); fig.tight_layout(); save_figure(fig, directory / "landing_probability_surface.pdf", preview=False); plt.close(fig)
-            figure = plt.figure(figsize=(7, 5)); axis = figure.add_subplot(111, projection="3d")
-            xx, yy = np.meshgrid((east[:-1] + east[1:]) / 2, (north[:-1] + north[1:]) / 2)
-            axis.plot_surface(xx, yy, density, cmap="viridis", linewidth=0, antialiased=True)
-            axis.set(xlabel="East (m)", ylabel="North (m)", zlabel="Density (1/m²)", title="Landing density surface")
-            figure.tight_layout(); save_figure(figure, directory / "landing_probability_surface_3d.pdf", preview=False); plt.close(figure)
-    distribution_metrics = [metric for metric in ("apogee_agl", "rail_exit_velocity", "max_mach", "max_dynamic_pressure", "max_total_acceleration", "landing_distance", "touchdown_velocity", "touchdown_energy", "flight_duration") if metric in outputs]
-    if distribution_metrics:
-        figure, axes = plt.subplots((len(distribution_metrics) + 2) // 3, 3, figsize=(10, 9), squeeze=False)
-        for axis, metric in zip(axes.ravel(), distribution_metrics):
-            values = pd.to_numeric(outputs[metric], errors="coerce").dropna()
-            axis.hist(values, bins=25, color="#2563eb", alpha=.65)
-            if len(values):
-                axis.axvline(values.quantile(.05), color="#dc2626", ls="--", lw=.8)
-                axis.axvline(values.quantile(.50), color="#111827", lw=.9)
-                axis.axvline(values.quantile(.95), color="#dc2626", ls="--", lw=.8)
-            axis.set_title(metric.replace("_", " ").title(), fontsize=9); axis.grid(True, alpha=.25)
-        for axis in axes.ravel()[len(distribution_metrics):]:
-            axis.axis("off")
-        figure.tight_layout(); save_figure(figure, directory / "output_distributions.pdf", preview=False); plt.close(figure)
-    ecdf_metrics = [metric for metric in ("apogee_agl", "rail_exit_velocity", "landing_distance", "touchdown_velocity", "touchdown_energy") if metric in outputs]
-    if ecdf_metrics:
-        figure, axis = plt.subplots(figsize=(7, 5))
-        for metric in ecdf_metrics:
-            curve = ecdf(outputs, metric)
-            axis.step(curve["value"], curve["probability"], where="post", label=metric.replace("_", " "))
-        axis.set(xlabel="Output value (native units)", ylabel="Empirical cumulative probability", title="Scenario output ECDFs"); axis.grid(True, alpha=.25); axis.legend(fontsize=7)
-        figure.tight_layout(); save_figure(figure, directory / "output_ecdfs.pdf", preview=False); plt.close(figure)
-    if "touchdown_velocity" in outputs:
-        fig, axis = plt.subplots(figsize=(7, 4))
-        axis.hist(pd.to_numeric(outputs["touchdown_velocity"], errors="coerce").dropna(), bins=30, color="#7c3aed", alpha=0.8)
-        axis.axvline(0, color="black", linewidth=1); axis.set(xlabel="Touchdown velocity (m/s)", ylabel="Cases", title="Touchdown distribution")
-        fig.tight_layout(); save_figure(fig, directory / "touchdown_distribution.pdf", preview=False); plt.close(fig)
-    if not convergence.empty and "value" in convergence:
-        figure, axis = plt.subplots(figsize=(7, 4))
-        apogee = convergence[convergence["metric"] == "apogee_p50"]
-        if not apogee.empty:
-            axis.plot(apogee["checkpoint"], apogee["value"], marker="o")
-        axis.set(xlabel="Cases", ylabel="P50 apogee (m)", title="Apogee convergence")
-        figure.tight_layout(); save_figure(figure, directory / "convergence_apogee.pdf", preview=False); plt.close(figure)
-    if not sensitivity.empty:
-        apogee = sensitivity[sensitivity["output"] == "apogee_agl"].sort_values("coefficient")
-        if not apogee.empty:
-            figure, axis = plt.subplots(figsize=(7, 4)); axis.barh(apogee["input"], apogee["coefficient"], color="#0891b2")
-            axis.set(xlabel="Spearman rho", title="Apogee sensitivity (association)"); figure.tight_layout(); save_figure(figure, directory / "sensitivity_apogee.pdf", preview=False); plt.close(figure)
-    if not compliance.empty:
-        figure, axis = plt.subplots(figsize=(7, 4)); axis.bar(compliance["requirement"], compliance["probability_satisfied"], color="#16a34a")
-        axis.set_ylim(0, 1.05); axis.set_ylabel("Probability satisfied"); axis.tick_params(axis="x", rotation=45)
-        figure.tight_layout(); save_figure(figure, directory / "compliance_probability.pdf", preview=False); plt.close(figure)
-        margin_columns = [column for column in ("p05_margin", "p50_margin", "p95_margin") if column in compliance]
-        if margin_columns:
-            figure, axis = plt.subplots(figsize=(7, 4))
-            axis.axhline(0, color="black", linewidth=1)
-            for _, row in compliance.iterrows():
-                axis.plot([row["requirement"]] * len(margin_columns), [row[column] for column in margin_columns], "o-")
-            axis.set_ylabel("Requirement margin"); axis.tick_params(axis="x", rotation=45)
-            figure.tight_layout(); save_figure(figure, directory / "requirement_margins.pdf", preview=False); plt.close(figure)

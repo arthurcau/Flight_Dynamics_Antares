@@ -170,3 +170,8 @@ class FlightMetrics:
     ignition_tw: float = 0.0
     aero_analysis_window: Dict[str, Any] = field(default_factory=dict)
     events: EventRegistry = field(default_factory=EventRegistry)
+    # Referências explícitas para distinguir static_margin(Mach=0) de margem
+    # avaliada no Mach do voo, sem reinterpretar métricas antigas.
+    cp_zero_mach_m: Optional[float] = None
+    reference_diameter_m: Optional[float] = None
+    coordinate_system_orientation: Optional[str] = None

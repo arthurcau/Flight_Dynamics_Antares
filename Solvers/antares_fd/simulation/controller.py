@@ -126,6 +126,9 @@ def run_campaign(root, project_dir, args, runner, parser, *, model_project_dir=N
 
         phase = "paired_comparison"
         pairing = campaign.finalize_paired_comparison() if len(scenarios) > 1 else None
+        phase = "post_processing"
+        from antares_fd.reporting.postprocess import postprocess_scenarios
+        postprocess_scenarios(campaign.path)
         if "PARTIAL" in scenario_statuses:
             campaign_status = "PARTIAL"
         elif "COMPLETE_NOT_CONVERGED" in scenario_statuses:

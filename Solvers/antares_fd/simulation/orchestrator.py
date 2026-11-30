@@ -39,6 +39,6 @@ def execute_scenario(
     
     # 6. Export Results
     if print_summary:
-        print_flight_summary(flight, project_dir=project_dir)
+        print_flight_summary(flight, project_dir=project_dir, config=scenario_config)
         
     return flight

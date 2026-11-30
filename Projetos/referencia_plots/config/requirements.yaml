@@ -1,0 +1,33 @@
+requirements:
+  TEST-APOGEE:
+    limit: 3000.0
+    metric: apogee_agl
+    operator: <=
+    source: Limite artificial para teste de visualização; não é regulamento nem limite
+      de segurança.
+    source_type: SOFTWARE_TEST
+    unit: m
+  TEST-IMPACT:
+    limit: 10.0
+    metric: touchdown_velocity
+    operator: <=
+    source: Limite artificial para teste de visualização; não é regulamento nem limite
+      de segurança.
+    source_type: SOFTWARE_TEST
+    unit: m/s
+  TEST-LANDING:
+    limit: 1500.0
+    metric: landing_distance
+    operator: <=
+    source: Limite artificial para teste de visualização; não é regulamento nem limite
+      de segurança.
+    source_type: SOFTWARE_TEST
+    unit: m
+  TEST-RAIL:
+    limit: 20.0
+    metric: rail_exit_velocity
+    operator: '>='
+    source: Limite artificial para teste de visualização; não é regulamento nem limite
+      de segurança.
+    source_type: SOFTWARE_TEST
+    unit: m/s

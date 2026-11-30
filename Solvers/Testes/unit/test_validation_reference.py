@@ -151,6 +151,9 @@ def test_reference_export_uses_snapshotted_inputs_and_model_labels(tmp_path, mon
 
     monkeypatch.setattr("antares_fd.reconstruction.reference.execute_scenario", fake_execute)
     monkeypatch.setattr("antares_fd.reconstruction.reference.extract_flight_metrics", lambda *args, **kwargs: Metrics(10.0, series, None, {"unproven": True}))
+    # Este teste usa métricas mínimas artificiais para isolar snapshot/replay.
+    # A exportação real de FlightMetrics é coberta em integration/test_postprocess_exports.py.
+    monkeypatch.setattr("antares_fd.reporting.postprocess.postprocess_flight", lambda *args, **kwargs: None)
     reference = load_model_variants(MANIFEST)["NEBLINA1_CURRENT_MODEL_REFERENCE"]
     destination = run_current_reference(test_project, reference, tmp_path / "Projetos/neblina_1/Resultados/reference")
 

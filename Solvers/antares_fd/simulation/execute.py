@@ -68,9 +68,12 @@ def _deterministic(project: Path, output: Path, scenario: str, report: bool):
     frame.to_csv(output / "timeseries.csv", index=False)
     archive_environment(flight.env, output)
     FlightDataExporter(flight).export_kml(file_name=str(output / "trajectory.kml"), altitude_mode="absolute")
+    from antares_fd.reporting.postprocess import postprocess_flight
+    postprocess_flight(metrics, output, label=f"{project.name} · {scenario} · {output.name}",
+                       atmosphere=pd.read_parquet(output / "atmosphere_input.parquet"))
     if report:
         from antares_fd.reporting.pdf_report import FlightDynamicsReport
-        FlightDynamicsReport(flight=flight, config=config, project_dir=project, run_id=output.name).generate(output / "relatorio.pdf")
+        FlightDynamicsReport(flight=flight, config=apply_scenario(config, scenario), project_dir=project, run_id=output.name).generate(output / "relatorio.pdf")
 
 
 def execute_run(root: Path, project_id: str, *, scenario: str = "nominal", report: bool = True) -> Path:

@@ -90,8 +90,25 @@ def main(argv: list[str] | None = None) -> int:
     replay = subparsers.add_parser("replay", help="repetir referência com entradas e atmosfera arquivadas")
     replay.add_argument("archive", type=Path)
     replay.add_argument("--output", type=Path, required=True)
+    postprocess = subparsers.add_parser("postprocess", help="redesenhar gráficos offline em uma pasta nova")
+    postprocess.add_argument("source", type=Path, help="pasta de execução com dados do pós-processamento")
+    postprocess.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     root = Path(args.repo_root or os.environ.get("ANTARES_FD_ROOT") or Path(__file__).resolve().parents[2]).resolve()
+    if args.command == "postprocess":
+        from antares_fd.reporting.postprocess import reprocess
+        source, destination = args.source.resolve(), args.output.resolve()
+        results = next((parent for parent in (source, *source.parents)
+                        if parent.name == "Resultados" and parent.parent.parent == root / "Projetos"), None)
+        if results is None:
+            parser.error("A origem deve estar em Projetos/<foguete>/Resultados/<run>/.")
+        if destination == results or not destination.is_relative_to(results):
+            parser.error("Os gráficos devem ficar numa nova run em " + str(results))
+        try:
+            print(reprocess(source, destination))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.command == "run":
         from antares_fd.simulation.execute import execute_run
         try:

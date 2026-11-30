@@ -24,7 +24,8 @@ SCIENCE = ["Solvers/Testes/unit/test_scientific_physics.py",
            "Solvers/Testes/unit/test_scientific_contracts.py",
            "Solvers/Testes/unit/test_verification_routine.py"]
 REUSED = ["test_components_platform.py", "test_numerical_audit_fixes.py",
-          "test_external_atmospheric_profile.py", "test_scenarios_and_pairing.py"]
+          "test_external_atmospheric_profile.py", "test_scenarios_and_pairing.py",
+          "test_postprocess.py", "test_metrics_provenance.py"]
 
 
 def local_host(host):

@@ -48,6 +48,12 @@ As saídas ficam em `Projetos/<foguete>/Resultados/<execucao>/`. O terminal
 informa a pasta criada. Cada execução preserva as entradas e sua identificação.
 Os arquivos de dependências fixam as versões verificadas do ambiente.
 
+Toda simulação gera uma galeria em `plots/index.html`, com figuras 2D/3D,
+eventos, legendas e exportações PNG, SVG e PDF. Campanhas Monte Carlo incluem
+galerias por cenário e comparações na raiz da campanha. Consulte o
+[guia do pós-processamento](Solvers/Documentacao/POS_PROCESSAMENTO.md), incluindo
+o comando `postprocess` para redesenhar resultados offline.
+
 O [guia de uso](Solvers/Documentacao/COMO_USAR.md) explica instalação no Windows,
 criação de foguetes, variações, falhas, Monte Carlo e reconstrução de voos.
 O [mapa dos solvers](Solvers/README.md) orienta quem vai desenvolver o código.

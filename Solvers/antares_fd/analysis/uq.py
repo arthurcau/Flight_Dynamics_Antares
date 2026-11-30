@@ -344,6 +344,17 @@ def _align_case_frames(inputs: pd.DataFrame, outputs: pd.DataFrame) -> tuple[pd.
     return inputs.reset_index(drop=True).iloc[:count].copy(), outputs.reset_index(drop=True).iloc[:count].copy()
 
 
+def _numeric_physical_inputs(inputs: pd.DataFrame) -> list[str]:
+    """Selecione entradas numéricas sem confundir IDs/sementes com parâmetros.
+
+    RocketPy preserva index nos logs, renomeado para rocketpy_index na junção.
+    Esses campos descrevem a execução e permanecem nos arquivos de origem,
+    mas não são variáveis físicas para associação ou análise de caudas.
+    """
+    controls = {"case_id", "index", "seed", "rocketpy_case_id", "rocketpy_index", "rocketpy_seed"}
+    return [name for name in inputs.select_dtypes(include="number") if name not in controls]
+
+
 def conditional_tail_analysis(inputs: pd.DataFrame, outputs: pd.DataFrame, metric: str, quantile: float = 0.99, upper: bool = True) -> pd.DataFrame:
     """Compare input distributions in an extreme output tail with all cases."""
     inputs, outputs = _align_case_frames(inputs, outputs)
@@ -354,9 +365,7 @@ def conditional_tail_analysis(inputs: pd.DataFrame, outputs: pd.DataFrame, metri
     selected = output_values >= threshold if upper else output_values <= threshold
     numeric = inputs.select_dtypes(include="number")
     rows: list[dict[str, Any]] = []
-    for column in numeric.columns:
-        if column in {"case_id", "seed"}:
-            continue
+    for column in _numeric_physical_inputs(inputs):
         full = pd.to_numeric(numeric[column], errors="coerce")
         full = full.where(np.isfinite(full))
         tail = full.loc[selected.to_numpy()].dropna()
@@ -370,7 +379,7 @@ def spearman_sensitivity(inputs: pd.DataFrame, outputs: pd.DataFrame, output_col
     """Return rank correlations as evidence of association, never causality."""
     inputs, outputs = _align_case_frames(inputs, outputs)
     joined = inputs.join(outputs.drop(columns=[column for column in ("case_id",) if column in outputs]), rsuffix="_output")
-    numeric_inputs = [column for column in inputs.select_dtypes(include="number") if column not in {"case_id", "seed"}]
+    numeric_inputs = _numeric_physical_inputs(inputs)
     rows: list[dict[str, Any]] = []
     for output in output_columns:
         if output not in joined:

@@ -153,6 +153,12 @@ Os artefatos Monte Carlo ficam dentro de cada cenário. Não confunda apogeu AGL
 nem uma referência simulada com medição. Preserve a pasta inteira ao compartilhar.
 Resultados antigos foram movidos sem reescrever seus arquivos de evidência.
 
+As novas execuções geram automaticamente `plots/index.html`, com figuras
+2D/3D em PNG, SVG e PDF e legendas para relatórios. No Monte Carlo, há uma
+galeria por cenário e uma comparação na raiz da campanha. O comando
+`postprocess` redesenha resultados em uma pasta nova sem repetir a simulação.
+Veja o [guia de pós-processamento](POS_PROCESSAMENTO.md).
+
 ## 7. Reconstruir um voo observado
 
 Guarde os originais em `Projetos/<foguete>/Dados/`. Declare origem, caminhos,

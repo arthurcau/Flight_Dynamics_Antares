@@ -1,0 +1,26 @@
+monte_carlo:
+  num_simulations: 30
+  random_seed: 20261130
+  parallel: false
+  workers: 1
+  motor:
+    total_impulse_scale:
+      std: 0.02
+  vehicle:
+    mass:
+      std: 0.1
+    power_off_drag_factor:
+      std: 0.03
+    power_on_drag_factor:
+      std: 0.03
+  flight:
+    inclination:
+      distribution: uniform
+      min: 78.0
+      max: 82.0
+    heading:
+      distribution: uniform
+      min: 230.0
+      max: 250.0
+  notes: 'SOFTWARE_TEST: dispersões artificiais para exercitar plots; não são incertezas
+    medidas.'

@@ -8,7 +8,7 @@ from pathlib import Path
 import os
 
 
-def print_flight_summary(flight, project_dir=None):
+def print_flight_summary(flight, project_dir=None, config=None):
     """
     Prints a standard summary of the flight simulation, exports KML, PDF, and Manifest.
     Supports unified campaign mode when ANTARES_CAMPAIGN_DIR is set.
@@ -54,6 +54,14 @@ def print_flight_summary(flight, project_dir=None):
             results_dir = project_dir / "Resultados" / run_id
             results_dir.mkdir(parents=True, exist_ok=True)
             output_kml = results_dir / "trajectory.kml"
+        from antares_fd.analysis.metrics import extract_flight_metrics
+        from antares_fd.environment.archive import archive_environment
+        from antares_fd.reporting.postprocess import postprocess_flight
+        import pandas as pd
+        archive_environment(flight.env, results_dir)
+        metrics = extract_flight_metrics(flight, config=config, project_dir=project_dir)
+        postprocess_flight(metrics, results_dir, label=f"{project_dir.name} · {script_name} · {run_id}",
+                           atmosphere=pd.read_parquet(results_dir / "atmosphere_input.parquet"))
         
         # Keep the nominal trajectory as the campaign's representative path.
         # Exporting every deterministic scenario here duplicates information
