@@ -1,0 +1,4 @@
+# Complete version pins from the Linux CPython 3.14 integration environment.
+# Installation on other Python/platform combinations requires its own verification.
+# Optional plots, RocketPy and NetCDF extras are documented separately.
+numpy==2.5.5

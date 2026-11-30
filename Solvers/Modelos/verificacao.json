@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-17",
+  "root_regression": {
+    "tests_passed": 254,
+    "subtests_passed": 4,
+    "warnings": 51
+  },
+  "targeted_regression": {
+    "tests_passed": 20
+  },
+  "independent_scientific_methods": {
+    "unit_and_native_integration_tests": 120,
+    "cli_help_checks": 14,
+    "failed_checks": []
+  },
+  "isolated_environment": [
+    {
+      "method": "GFS_METHOD",
+      "check": "check_contract.py",
+      "exit_code": 0,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "method": "GFS_METHOD",
+      "check": "check_interpolation.py",
+      "exit_code": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.022s\n\nOK\n"
+    },
+    {
+      "method": "GFS_METHOD",
+      "check": "check_real_gfs.py",
+      "exit_code": 0,
+      "output": " This is likely to lead to different results when combining overlapping variables with the same name. To opt in to new defaults and get rid of these warnings now use `set_options(use_new_combine_kwarg_defaults=True) or set compat explicitly.\n  o = xr.merge([o, ds], **kwargs)\n/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Solvers/Modelos/GDAS_FNL_METHOD/.venv/lib/python3.14/site-packages/cfgrib/xarray_store.py:51: FutureWarning: In a future version of xarray the default value for compat will change from compat='no_conflicts' to compat='override'. This is likely to lead to different results when combining overlapping variables with the same name. To opt in to new defaults and get rid of these warnings now use `set_options(use_new_combine_kwarg_defaults=True) or set compat explicitly.\n  o = xr.merge([o, ds], **kwargs)\n/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Solvers/Modelos/GDAS_FNL_METHOD/.venv/lib/python3.14/site-packages/cfgrib/xarray_store.py:51: FutureWarning: In a future version of xarray the default value for compat will change from compat='no_conflicts' to compat='override'. This is likely to lead to different results when combining overlapping variables with the same name. To opt in to new defaults and get rid of these warnings now use `set_options(use_new_combine_kwarg_defaults=True) or set compat explicitly.\n  o = xr.merge([o, ds], **kwargs)\n.\n----------------------------------------------------------------------\nRan 2 tests in 39.816s\n\nOK\n"
+    },
+    {
+      "method": "GEOS_FP_METHOD",
+      "check": "check_real_geos.py",
+      "exit_code": 0,
+      "output": "<frozen importlib._bootstrap>:491: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject\n.\n----------------------------------------------------------------------\nRan 1 test in 0.681s\n\nOK\n"
+    },
+    {
+      "method": "ISA_METHOD",
+      "check": "check_isa.py",
+      "exit_code": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.013s\n\nOK\n"
+    }
+  ],
+  "magi_integrity": {
+    "protected_files": 167,
+    "changed_or_missing": [],
+    "new_files": []
+  },
+  "credential_blockers": [
+    {
+      "method": "ERA5_METHOD",
+      "exit_code": 1,
+      "output": "Atmospheric method failed: REQUIRES_CREDENTIALS: configure CDS as documented at https://cds.climate.copernicus.eu/how-to-api and accept both ERA5 licences.\n"
+    },
+    {
+      "method": "MERRA2_METHOD",
+      "exit_code": 1,
+      "output": "Atmospheric method failed: REQUIRES_CREDENTIALS: configure NASA Earthdata environment variables or .netrc; see https://earthaccess.readthedocs.io/en/stable/user/explanation/access/ . No interactive password prompt is opened.\n"
+    }
+  ],
+  "limitations": [
+    "Live authenticated ERA5/MERRA-2 integration not verified.",
+    "No clean install claimed for every method/platform.",
+    "WRF/BRAMS/MPAS execution not demonstrated.",
+    "Campinas launch elevation and surface-layer completion remain unresolved."
+  ]
+}

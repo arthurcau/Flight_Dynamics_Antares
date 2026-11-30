@@ -1,0 +1,33 @@
+{
+  "source_url": "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl?file=gfs.t12z.pgrb2.0p25.f003&dir=%2Fgfs.20261110%2F12%2Fatmos&all_lev=on&subregion=&leftlon=312.5&rightlon=313.25&bottomlat=-23.25&toplat=-22.5&var_HGT=on&var_TMP=on&var_UGRD=on&var_VGRD=on&var_SPFH=on&var_RH=on&var_VVEL=on&var_PRES=on",
+  "retrieval_timestamp_utc": "2026-11-17T17:44:04.693887+00:00",
+  "forecast_initialization_utc": "2026-11-10T12:00:00+00:00",
+  "forecast_lead_hours": 3,
+  "actual_valid_datetime_utc": "2026-11-10T15:00:00+00:00",
+  "member": null,
+  "source_request": {
+    "file": "gfs.t12z.pgrb2.0p25.f003",
+    "dir": "/gfs.20261110/12/atmos",
+    "all_lev": "on",
+    "subregion": "",
+    "leftlon": 312.5,
+    "rightlon": 313.25,
+    "bottomlat": -23.25,
+    "toplat": -22.5,
+    "var_HGT": "on",
+    "var_TMP": "on",
+    "var_UGRD": "on",
+    "var_VGRD": "on",
+    "var_SPFH": "on",
+    "var_RH": "on",
+    "var_VVEL": "on",
+    "var_PRES": "on"
+  },
+  "http_last_modified": null,
+  "etag": null,
+  "source_file": "campinas_20261110_12_f003.grib2",
+  "bytes": 72677,
+  "sha256": "1c534ebc8597d707780094a010278a9757a45d8579ec02631de530da366e48a4",
+  "dataset_version": null,
+  "availability_before_launch": "NOT_ESTABLISHED_FROM_INITIALIZATION_ALONE"
+}

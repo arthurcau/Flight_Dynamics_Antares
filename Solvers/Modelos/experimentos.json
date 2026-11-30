@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "conditions": {
+    "latitude": -22.82,
+    "longitude": -47.07,
+    "requested_datetime_utc": "2026-11-10T15:00:00Z",
+    "launch_elevation_m": null,
+    "desired_maximum_height_agl_m": 10000,
+    "demonstration_altitude_msl_m": [1000, 11000],
+    "vertical_step_m": 50
+  },
+  "experiments": [
+    {
+      "name": "historical_reconstruction",
+      "methods": ["MAGI external profile", "ERA5", "MERRA-2", "JRA-3Q", "GDAS", "ISA reference"],
+      "controls": ["same location and valid time or explicitly reported differences", "observational representativeness", "reanalysis is not a prelaunch forecast"],
+      "pending": ["credentials", "JRA-3Q integration", "verified launch elevation and surface layer", "real MAGI output supplied by user"]
+    },
+    {
+      "name": "forecast_comparison",
+      "methods": ["GFS", "IFS", "ICON", "GEOS-FP forecast", "AIFS Single"],
+      "controls": ["explicit initialization and lead", "evidence of availability before launch", "same rocket and numerical settings"],
+      "pending": ["unverified providers and archives", "matching authentic forecast cases"]
+    },
+    {
+      "name": "probabilistic_forecasting",
+      "methods": ["GEFS", "AIFS ENS"],
+      "controls": ["individual member identity", "correlated members are not independent centers", "spread compared with observed errors"],
+      "pending": ["real ensemble member processing", "observation cases"]
+    },
+    {
+      "name": "regional_numerical_sensitivity",
+      "methods": ["WRF", "BRAMS", "MPAS-A"],
+      "controls": ["record initialization and boundary data", "grid and vertical resolution", "physics and boundary-layer options", "numerical convergence and computational cost"],
+      "pending": ["external solver installations", "real initial/boundary data", "low-resource authentic WRF case before HPC"]
+    }
+  ]
+}

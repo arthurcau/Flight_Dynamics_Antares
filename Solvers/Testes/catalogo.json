@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Verificação analítica e numérica; não estabelece validação experimental de voo.",
+  "cases": {
+    "PHY-MOV-001": {"claim": "Movimento uniforme sem forças", "reference": "r(t)=r0+v0*t; massa constante, gravidade/arrasto/rotação terrestre nulos", "atol": 0.000001, "rtol": 1e-9},
+    "PHY-BAL-001": {"claim": "Voo balístico e conservação de energia mecânica", "reference": "z=z0+v0*t-g*t²/2; vz=v0-g*t; sem arrasto, g constante", "atol": 0.00001, "rtol": 1e-8},
+    "PHY-DRG-001": {"claim": "Queda alinhada com arrasto quadrático", "reference": "vt=sqrt(2mg/(rho*Cd*A)); v=-vt*tanh(gt/vt); z=z0-vt²/g*ln(cosh(gt/vt)); nariz para baixo", "atol": 0.00001, "rtol": 1e-8},
+    "NUM-CONV-001": {"claim": "Refinamento reduz erro de integração", "reference": "Solução analítica PHY-DRG-001; RK45, rtol=0.1, hmax=2,1,0.25 s; erro final <= 1e-5 m", "atol": 0.00001, "rtol": 0.0},
+    "PHY-MASS-001": {"claim": "CG e inércia obedecem soma e eixos paralelos", "reference": "CG=sum(mi*ri)/sum(mi); I=sum(Icg+mi*(d²*Id-ddT)); massas pontuais explícitas", "atol": 1e-10, "rtol": 1e-10},
+    "PHY-MOT-001": {"claim": "Impulso, consumo e massa do motor", "reference": "Impulso triangular 100 N por 2 s / 2 = 100 N s; massa de cilindros anulares; integral de mdot", "atol": 1e-7, "rtol": 1e-8},
+    "ATM-ISA-001": {"claim": "ISA e equilíbrio hidrostático no caso de referência", "reference": "COESA 1976, limites geopotenciais 0,11,20,32 km; https://ntrs.nasa.gov/citations/19770009539", "atol": 0.001, "rtol": 0.00002},
+    "ATM-INT-001": {"claim": "Interpolação vertical logarítmica da pressão", "reference": "p(z)=p0*exp(-k*z); valor intermediário conhecido; fonte analítica, não meteorologia", "atol": 1e-8, "rtol": 1e-10},
+    "STAT-BIN-001": {"claim": "Intervalos binomiais nos extremos", "reference": "Clopper-Pearson: para k=0, limite superior bilateral=1-(alpha/2)^(1/n); simetria k=n", "atol": 1e-12, "rtol": 1e-10},
+    "STAT-RNG-001": {"claim": "Amostragem reproduzível e caso degenerado", "reference": "Semente fixa e prefixos de SeedSequence; normal sigma=0 retorna a média; uniforme respeita limites", "atol": 0.0, "rtol": 0.0},
+    "TEST-SENS-001": {"claim": "As verificações detectam erros controlados", "reference": "Trajetória balística: rejeitar sinal da gravidade invertido, fator 1000 e perda da cota inicial; sem alterar código produtivo", "atol": 1e-8, "rtol": 1e-8},
+    "NUM-REP-001": {"claim": "Repetibilidade por caso, ordem e paralelismo", "reference": "Mesmas entradas físicas/IDs em processos spawn, execução serial e complemento de prefixo; resultados SI, não igualdade binária", "atol": 1e-7, "rtol": 1e-9, "profiles": ["cientifico", "completo"]}
+  },
+  "pending": [
+    {"id": "VAL-FLIGHT-001", "status": "BLOCKED_BY_METADATA", "reason": "Validação do Neblina exige configuração voada, relógio, calibração e referenciais comprovados."},
+    {"id": "VAL-PITOT-001", "status": "REQUIRES_DATA", "reason": "Próximo voo; ainda não há dados calibrados de pressão diferencial/estática e temperatura."},
+    {"id": "VAL-VENT-001", "status": "REQUIRES_DATA", "reason": "Tail cone ventilado requer geometria final, coeficientes justificados e evidência experimental/CFD."}
+  ]
+}

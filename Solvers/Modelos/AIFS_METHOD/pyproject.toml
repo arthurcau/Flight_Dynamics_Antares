@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antares-aifs-method"
+version = "1.0.0"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+py-modules = ["main", "profile_io", "export_rocketpy", "provider", "grids"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

@@ -1,0 +1,1 @@
+Subconjunto nativo real NASA GEOS-FP, Campinas, 2026-11-10 15 UTC. Fonte OPeNDAP, requisição, restauração documentada de unidades e SHA-256 em source.json. Aquisição 2026-11-17. Não é dado artificial e não demonstra acurácia ou cobertura superficial.

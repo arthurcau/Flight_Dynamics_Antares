@@ -1,0 +1,1 @@
+Recorte real NOAA GFS 0,25°, Campinas, inicialização 2026-11-10 12 UTC, prazo +3 h. Aquisição em 2026-11-17. A requisição completa e o SHA-256 estão em source.json. Este arquivo é um dado científico real, não um mock. Não demonstra acurácia local nem cobertura junto ao solo. NOAA/NCEP: https://nomads.ncep.noaa.gov/ .

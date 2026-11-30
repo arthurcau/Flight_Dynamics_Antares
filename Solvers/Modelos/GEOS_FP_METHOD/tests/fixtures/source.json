@@ -1,0 +1,29 @@
+{
+  "source_url": "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/assim/inst3_3d_asm_Np",
+  "retrieval_timestamp_utc": "2026-11-17T18:32:27.848527+00:00",
+  "sha256": "99783ac99966c27be0c993c09b3abf3d1e8cf9d8a02997d8e32bfdad78544f74",
+  "source_request": {
+    "url": "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/assim/inst3_3d_asm_Np",
+    "datetime": "2026-11-10T15:00:00+00:00",
+    "latitude": -22.82,
+    "longitude": -47.06999999999999,
+    "units_specification": "GEOS-FP Office Note 4 v2.0"
+  },
+  "dataset_version": null,
+  "forecast_initialization_utc": null,
+  "forecast_lead_hours": null,
+  "cache_representation": "Lossless native spatial/time subset obtained via OPeNDAP; source URL and coordinate metadata retained.",
+  "units_restored_from_official_product_specification": {
+    "t": "K",
+    "u": "m/s",
+    "v": "m/s",
+    "h": "m",
+    "qv": "kg/kg",
+    "omega": "Pa/s",
+    "ps": "Pa",
+    "phis": "m2 s-2"
+  },
+  "units_reference": "https://gmao.gsfc.nasa.gov/media/publications/zbly36ziNFDQeVqPhUoFbmYmvh/GEOS_5_FP_File_Specification_ON4v2_0_fqkxorzhgte_FgpliLt.pdf",
+  "height_interpretation": "H is geopotential height as defined by the GEOS variable glossary; spherical geometric conversion is applied.",
+  "height_definition_reference": "https://gmao.gsfc.nasa.gov/media/gmao_products/IqPeIBhIWLGrweILfVPj9Vmdoc/GEOS-5_Filespec_Glossary.pdf"
+}

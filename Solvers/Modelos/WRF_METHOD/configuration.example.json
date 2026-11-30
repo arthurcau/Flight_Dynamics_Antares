@@ -1,0 +1,11 @@
+{
+  "wps_directory": null,
+  "wrf_run_directory": null,
+  "namelist_wps": null,
+  "namelist_input": null,
+  "vtable": null,
+  "initial_boundary_files": [],
+  "maximum_workers": 6,
+  "stage_timeout_seconds": 7200,
+  "output_pattern": "wrfout_d01_*"
+}

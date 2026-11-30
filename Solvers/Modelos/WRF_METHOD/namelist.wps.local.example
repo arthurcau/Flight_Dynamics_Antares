@@ -1,0 +1,18 @@
+&share
+ wrf_core='ARW', max_dom=1,
+ start_date='2026-11-10_12:00:00', end_date='2026-11-10_15:00:00',
+ interval_seconds=10800, io_form_geogrid=2,
+/
+&geogrid
+ parent_id=1, parent_grid_ratio=1, i_parent_start=1, j_parent_start=1,
+ e_we=41, e_sn=41, geog_data_res='default', dx=9000, dy=9000,
+ map_proj='lambert', ref_lat=-22.82, ref_lon=-47.07,
+ truelat1=-22.82, truelat2=-22.82, stand_lon=-47.07,
+ geog_data_path='/CONFIGURE/caminho/WRF_GEOG',
+/
+&ungrib
+ out_format='WPS', prefix='FILE',
+/
+&metgrid
+ fg_name='FILE', io_form_metgrid=2,
+/
