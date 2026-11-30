@@ -47,4 +47,4 @@ When asked to set up a new rocket:
 3. Run `simulations/nominal.py` to verify the execution pipeline.
 
 ## 4. Skills Directory
-The `MAGI/skills/` directory contains specific scripts, rules, or prompt components designed to extend your capabilities within this repository. Consult those files if you need to perform specialized Antares tasks.
+The `Solvers/Modelos/MAGI_Method/skills/` directory contains specific scripts, rules, or prompt components designed to extend your capabilities within this repository. Consult those files if you need to perform specialized Antares tasks.

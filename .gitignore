@@ -18,6 +18,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+Solvers/Testes/Resultados/
 
 # Python packaging outputs
 build/
@@ -26,10 +27,10 @@ build/
 # Antares Flight Dynamics / RocketPy Outputs
 *.kml
 *_map.pdf
-data/
+Projetos/**/Dados/
 
 # Data and Cache
-MAGI/dados_cache/
+Solvers/Modelos/MAGI_Method/dados_cache/
 monte_carlo_results.*
 # RocketPy / Monte Carlo generated outputs
 *.inputs.txt
@@ -42,9 +43,16 @@ monte_carlo_results.*
 *.grib2
 *.nc
 *.nc4
+!Solvers/Modelos/GFS_METHOD/tests/fixtures/*.grib2
+!Solvers/Modelos/GEOS_FP_METHOD/tests/fixtures/*.nc
+Solvers/Modelos/*/cache/
+Solvers/Modelos/*/results/
 
 # Generated results
 monte_carlo_results*
 
 # All generated simulation results
-results/
+Projetos/**/Resultados/
+
+# Meteorologia e artefatos de instalação
+Solvers/Modelos/MAGI_Method/Dados_auxiliares/

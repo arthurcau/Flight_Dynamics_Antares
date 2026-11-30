@@ -3,6 +3,20 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Flight_Dynamics_Antares.iml" filepath="$PROJECT_DIR$/.idea/Flight_Dynamics_Antares.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-aifs-ens-method.iml" filepath="$PROJECT_DIR$/.idea/antares-aifs-ens-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-aifs-method.iml" filepath="$PROJECT_DIR$/.idea/antares-aifs-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-atmosphere-benchmark.iml" filepath="$PROJECT_DIR$/.idea/antares-atmosphere-benchmark.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-era5-method.iml" filepath="$PROJECT_DIR$/.idea/antares-era5-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-gdas-fnl-method.iml" filepath="$PROJECT_DIR$/.idea/antares-gdas-fnl-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-gefs-method.iml" filepath="$PROJECT_DIR$/.idea/antares-gefs-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-geos-fp-method.iml" filepath="$PROJECT_DIR$/.idea/antares-geos-fp-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-gfs-method.iml" filepath="$PROJECT_DIR$/.idea/antares-gfs-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-ifs-method.iml" filepath="$PROJECT_DIR$/.idea/antares-ifs-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-isa-method.iml" filepath="$PROJECT_DIR$/.idea/antares-isa-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-merra2-method.iml" filepath="$PROJECT_DIR$/.idea/antares-merra2-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-nrlmsis-method.iml" filepath="$PROJECT_DIR$/.idea/antares-nrlmsis-method.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-observacoes-igra.iml" filepath="$PROJECT_DIR$/.idea/antares-observacoes-igra.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/antares-wrf-method.iml" filepath="$PROJECT_DIR$/.idea/antares-wrf-method.iml" />
     </modules>
   </component>
 </project>

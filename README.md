@@ -1,117 +1,72 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/Antares_Logo_white.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/Antares_Logo_black.png">
-    <img alt="Antares Logo" src="docs/Antares_Logo_white.png">
-  </picture>
-</p>
+# Simulação de foguetes — Antares
 
-<br>
+O programa usa RocketPy e MAGI para simular foguetes, analisar incertezas e
+comparar modelos com dados de voos reais. A entrada fica em `Projetos/simular.py`; sem argumentos, abre o seletor no terminal.
 
-[![Documentation Status](https://readthedocs.org/projects/rocketpyalpha/badge/?version=latest)](https://docs.rocketpy.org/en/latest/?badge=latest)
-[![PyPI](https://img.shields.io/pypi/v/rocketpy.svg?color=g)](https://pypi.org/project/rocketpy/)
-[![Conda Version](https://img.shields.io/conda/v/conda-forge/rocketpy.svg?color=g)](https://anaconda.org/conda-forge/rocketpy)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Contributors](https://img.shields.io/github/contributors/arthurcau/Flight_Dynamics_Antares.svg)](https://github.com/arthurcau/Flight_Dynamics_Antares/graphs/contributors)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/antaresunicamp)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adm-foguetemodelismo-569a09294)
+## Onde trabalhar
 
-# Antares Flight Dynamics
-
-Canonical repository for flight simulation and dynamics at the Antares Rocket Design Team.
-
-**Primeiro acesso?** Leia o [onboarding em português](docs/ONBOARDING.md):
-instalação, mapa dos arquivos, primeiro voo, campanhas, resultados e contribuição.
-
-A versão 0.2 inclui uma **estação gráfica local**. Depois de instalar o ambiente:
-
-```bash
-antares-fd doctor
-antares-fd gui
+```text
+Projetos/                       ← escolha ou crie um foguete aqui
+  simular.py                    ← selecionar análises e cenários
+  Modelo/                       ← ponto de partida para um foguete novo
+  neblina_1/
+    config/                     ← veículo, motor, lançamento, atmosfera e incertezas
+    aero/                       ← curvas aerodinâmicas
+    motors/                     ← curvas de empuxo
+    Dados/                      ← dados reais preservados
+    Resultados/                 ← saídas geradas, separadas por execução
+  neblina_2/                    ← projeto preliminar, com dados pendentes
+Solvers/                        ← implementação compartilhada
+  antares_fd/                   ← construção, integração, análises e relatórios
+  Modelos/                      ← métodos atmosféricos independentes e benchmark
+    MAGI_Method/                ← código e dados do MAGI
+  Testes/                      ← verificações físicas e de software
+  Documentacao/                ← guia de uso e referências técnicas
 ```
 
-Na estação, crie projetos, registre componentes, importe OpenRocket com relatório
-de cobertura, valide entradas, execute voos e consulte histórico e resultados.
-Veja [o guia da GUI e da CLI](docs/GUI.md), [a manutenção](docs/MANUTENCAO.md),
-[como contribuir](CONTRIBUTING.md) e [as responsabilidades de continuidade](MAINTAINERS.md).
-O [Neblina 2](projects/neblina_2/README.md) está cadastrado como projeto preliminar,
-aguardando o arquivo OpenRocket e os dados físicos ainda ausentes.
+Para configurar um foguete, trabalhe em `Projetos/`. Para alterar como o
+programa calcula, trabalhe em `Solvers/`. Dados e resultados pertencem ao
+respectivo foguete. Arquivos e pastas ocultos são configurações das ferramentas.
 
-Antares Foguetemodelismo is an extracurricular program at the University of Campinas (Unicamp) dedicated
-to competing in national and international aerospace challenges. Founded in 2014 within the School of Mechanical
-Engineering (FEM), the team initially focused on national competitions. In 2017, the group underwent a strategic
-transformation, refreshing its visual identity and shifting its focus toward high-performance rocketry. Composed of
-a multidisciplinary body of undergraduate students, the group places a high priority on technical excellence through
-scientific research and amateur rocket design in order to spark interest in the aerospace industry, and grow critical
-interpersonal skills including teamwork, leadership, and project management in addition to technical engineering.
+## Instalar e executar
 
-Built on Python and RocketPy. The architecture separates the simulation engine from rocket-specific data, allowing multiple vehicles to be simulated using the exact same validated code base.
-
-## Architecture
-
-- `source/`: Reusable software. Defines *how* we simulate. Contains the `antares_fd` core package (builders, solvers, utilities).
-- `projects/`: Vehicle data. Defines *what* we simulate. Contains YAML configurations, aerodynamic tables, and motor files for specific rockets (e.g., `Neblina_1`, `Andorinha`).
-- `tests/`: Software verification. Unit tests, physical sanity checks, and regressions.
-- `docs/`: Technical documentation and engineering rationale.
-- `scripts/`: Automation and execution utilities.
-- `MAGI/`: Specialized tooling.
-
-The [notebook and Python script catalog](docs/CATALOGO_NOTEBOOKS_E_SCRIPTS.md)
-maps the historical notebooks to the current execution scripts, describes their
-inputs and outputs, and records the differences found during the repository audit.
-
-## Creating a New Rocket
-
-> 💡 **Novo na equipe?** Comece pelo [guia de onboarding](docs/ONBOARDING.md)
-> ou consulte o [roteiro rápido](docs/COMO_USAR.md).
-
-Do not copy the simulation engine. To add a new vehicle:
-
-1. Run `antares-fd project new My_Rocket --from 00_Copy_This`, or use the GUI.
-2. Complete its engineering inputs and record their sources; retain unknown values as `null`.
-3. Run `antares-fd validate My_Rocket` and resolve errors.
-4. Run `antares-fd run My_Rocket --scenario nominal`.
-
-The CLI and GUI freeze inputs before integrating. Existing project scripts remain
-available for compatibility; new projects use the shared application services.
-
-## Engineering Rules
-
-### 1. Configuration & Data
-All physical parameters must reside in YAML files. Do not hard-code values in Python scripts.
-
-If a parameter is unknown, leave it as `null`. The software is designed to fail explicitly when required data is missing. Do not invent arbitrary physical values just to make the simulation run.
-
-### 2. Units
-The internal standard is strictly SI.
-- Length: `m`
-- Mass: `kg`
-- Time: `s`
-- Velocity: `m/s`
-- Force: `N`
-- Pressure: `Pa`
-- Angle: `deg` (or explicitly `rad`)
-
-### 3. Coordinate System
-The longitudinal axis is defined as nose-to-tail:
-- `x = 0`: Nose tip
-- `+x`: Points toward the tail
-
-All longitudinal positions (CG, CP, fin placement, rail guides, motor mount) must follow this convention.
-
-### 4. Software Verification
-A simulation that finishes without crashing is not necessarily physically correct.
-
-The canonical model relies on both automated testing and engineering review. Do not suppress exceptions or ignore fail-fast checks.
-
-## Tests
-
-The repository uses `pytest`. Tests verify the shared `antares_fd` package and validate configurations.
+Use Python 3.12 ou 3.14. No Linux/macOS:
 
 ```bash
-.venv/bin/python -m pytest tests/ MAGI/tests/
+bash setup.sh
+.venv/bin/python Projetos/simular.py
+.venv/bin/python Projetos/simular.py check neblina_1
+.venv/bin/python Projetos/simular.py run neblina_1
+.venv/bin/python Projetos/simular.py mc neblina_1 --samples 100 --workers 1
 ```
 
-A [referência funcional](docs/referencia_funcoes/README.md) documenta as funções,
-métodos e auxiliares locais do código de execução. O [relatório de revisão](docs/REVISAO_CODIGO_2026-11-16.md)
-registra correções, exclusões, testes e a aplicação das diretrizes NASA/JPL.
+MAGI é a atmosfera principal. Configure local e horário antes de executar;
+a aquisição meteorológica precisa de dados disponíveis ou cache compatível.
+A atmosfera padrão é uma opção explícita para testes, sem substituição silenciosa.
+
+As saídas ficam em `Projetos/<foguete>/Resultados/<execucao>/`. O terminal
+informa a pasta criada. Cada execução preserva as entradas e sua identificação.
+Os arquivos de dependências fixam as versões verificadas do ambiente.
+
+O [guia de uso](Solvers/Documentacao/COMO_USAR.md) explica instalação no Windows,
+criação de foguetes, variações, falhas, Monte Carlo e reconstrução de voos.
+O [mapa dos solvers](Solvers/README.md) orienta quem vai desenvolver o código.
+
+O Neblina 2 permanece preliminar até completar suas massas, posições e motor.
+Os resultados atuais do Neblina 1 representam o modelo disponível; comparações
+com voo exigem confirmar a configuração, o horário e os referenciais dos sensores.
+
+Para verificar matemática, física e regressões sem rede:
+
+```bash
+.venv/bin/python Solvers/Testes/verificar.py --perfil rapido
+```
+
+O [guia dos testes científicos](Solvers/Testes/README.md) explica os perfis
+completo e atmosférico, as referências, tolerâncias e relatórios de evidências.
+Uma aprovação dos testes não substitui a validação experimental do voo.
+
+Os métodos atmosféricos independentes estão em [Solvers/Modelos](Solvers/Modelos/README.md).
+GFS e GDAS têm aquisições reais demonstradas; ISA é referência matemática.
+ERA5/MERRA-2 aguardam credenciais locais. Consulte o [status por método](Solvers/Modelos/STATUS.md)
+para distinguir integrações verificadas de código ainda não validado e métodos pendentes.
