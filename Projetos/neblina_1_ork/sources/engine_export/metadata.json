@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "engine": "OpenRocket",
+  "engine_version": "24.12",
+  "source_sha256": "3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca",
+  "configuration_id": "9cc4a113-5d49-4cb5-a719-706d82a645ae",
+  "jar_sha256": "4959b72f52f5f607941e9722abbb7b7f0c4a38ebbbf84204a329db9f31c4f897",
+  "bridge_sha256": "8992d0a73a829802d36e2d0a5fb88b497a15767d1cd728192998a2a4f1c60282",
+  "reference_altitude_m": 495.0,
+  "aerodynamic_aoa_rad": 0.0,
+  "aerodynamic_reference": "OpenRocket ExtendedISAModel at the declared reference altitude",
+  "command": [
+    "/usr/bin/java",
+    "-Xmx768m",
+    "-Djava.awt.headless=true",
+    "-Djava.util.prefs.userRoot=/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/Resultados/conversao_20261201T135523Z_e39654/engine_export/preferences",
+    "--class-path",
+    "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/Resultados/conversao_completa_20261201/OpenRocket-24.12.jar",
+    "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Solvers/antares_fd/config/OpenRocketExport.java",
+    "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/sources/original.ork",
+    "9cc4a113-5d49-4cb5-a719-706d82a645ae",
+    "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/Resultados/conversao_20261201T135523Z_e39654/engine_export",
+    "495.0"
+  ],
+  "processed_utc": "2026-12-01T13:55:30.081437+00:00",
+  "files": {
+    "structure.csv": "901dbdd1c743b616ce3001516606a3c81137e6b31cf7d6554e6395676d7f9d13",
+    "aerodynamics.csv": "e44a4db2b0b234080f7728621c03d1806d553d5c3ac17c59efb609a735ca394b",
+    "surfaces.csv": "007945288f1647c83d7c5ce4768327d8028c51c4d2215009964a8417a8725165",
+    "loader_warnings.txt": "3067d2a39ad2e291190fc7820eb8f0fded3b168d38d84c9b73516fac00a95605",
+    "shape_d16fe9ba-a127-4597-bc56-0a99630e2f01.csv": "27dbefccaa3e3ecc83379694bb95e966787546faf86e0ed8974d6d23a2296f19"
+  }
+}

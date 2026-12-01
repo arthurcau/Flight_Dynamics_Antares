@@ -1,0 +1,37 @@
+schema_version: 1
+recovery:
+  enabled: true
+  devices:
+  - id: c64c9145-384d-4f07-94e4-b643eaaa4bb0
+    name: c64c9145-384d-4f07-94e4-b643eaaa4bb0
+    type: parachute
+    enabled: true
+    aerodynamics:
+      drag_coefficient: 0.22
+      reference_area: 1.0751315458747668
+    trigger:
+      type: apogee
+    deployment:
+      lag: 1.0
+    sampling:
+      rate: 100.0
+      provenance: 'ASSUMED_NUMERICAL: frequência de avaliação do disparo, não taxa
+        medida da aviônica.'
+  - id: 1bea1a5b-f5e7-4a61-85d2-377be625f009
+    name: 1bea1a5b-f5e7-4a61-85d2-377be625f009
+    type: parachute
+    enabled: true
+    aerodynamics:
+      drag_coefficient: 0.87
+      reference_area: 8.042477193189871
+    trigger:
+      type: altitude
+      altitude:
+        value: 400.0
+        direction: descending
+    deployment:
+      lag: 0.0
+    sampling:
+      rate: 100.0
+      provenance: 'ASSUMED_NUMERICAL: frequência de avaliação do disparo, não taxa
+        medida da aviônica.'

@@ -1,0 +1,23 @@
+# Protótipo autorizado: E, espessura e amortecimento abaixo são FICTÍCIOS.
+# Não inferidos do log do voo, do material real ou de ensaio modal.
+schema_version: 1
+enabled: true
+data_status: DEMONSTRATION
+provenance: 'Valores fictícios para verificar o software; substituir por propriedades medidas ou estimadas com fonte documentada.'
+model:
+  boundary: free_free
+  elements: 24
+  modes: 3
+  damping_ratio: 0.02  # FICTÍCIO: 2% em cada modo
+  sections:
+    - start_fraction: 0.0
+      end_fraction: 1.0
+      young_modulus_pa: 2.0e10  # FICTÍCIO: módulo isotrópico equivalente 20 GPa
+      wall_thickness_m: 0.002  # FICTÍCIO: tubo equivalente de 2 mm
+      # outer_diameter_m: opcional; padrão = diâmetro de referência do vehicle.yaml
+  # Massas incluídas na massa total RocketPy; NÃO são massa extra.
+  # Quando conhecidas, redistribua massas aqui usando s medido desde o nariz:
+  # point_masses: [{station_m: 0.40, mass_kg: 4.0, name: payload}]
+  point_masses: []
+response:
+  samples_per_period: 24  # Integração modal; não aumenta a banda das cargas

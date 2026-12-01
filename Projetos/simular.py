@@ -1,4 +1,9 @@
-"""Abra o seletor de análises ou informe argumentos da CLI diretamente."""
+"""Selecione foguetes, cenários e atmosferas, ou acione a CLI diretamente.
+
+Exemplo: simular.py run neblina_1 --scenarios nominal,ballistic
+                   --atmospheres ISA --jobs 2 --offline
+Use batch para combinar vários foguetes e --help para listar os comandos.
+"""
 
 from pathlib import Path
 import sys
@@ -19,3 +24,4 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print("\nOperação cancelada.", file=sys.stderr)
         raise SystemExit(130)
+3

@@ -36,13 +36,11 @@ def _run_script(project_dir: Path) -> None:
                         archive_atmospheres=True)
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Execute a interface de linha de comando do Antares Flight Dynamics.
+def build_parser() -> argparse.ArgumentParser:
+    """Declare comandos e opções compartilhados pelo terminal e pela GUI.
 
-    Interpreta argv com argparse e despacha campanhas, relatórios, telemetria
-    e reconstrução. Valida caminhos e opções antes de executar o fluxo escolhido;
-    restaura variáveis de ambiente temporárias e retorna o código de saída.
-    Comandos de análise leem artefatos; comandos de simulação geram novos resultados.
+    Construir o parser não executa solvers nem importa a biblioteca gráfica.
+    A GUI lê esta declaração para oferecer todos os comandos e validar entradas.
     """
     parser = argparse.ArgumentParser(prog="simular.py")
     parser.add_argument("--repo-root", type=Path, help="repositório com Projetos/ e Solvers/ (ou defina ANTARES_FD_ROOT)")
@@ -56,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
     mc.add_argument("--workers", type=int)
     mc.add_argument("--all-scenarios", action="store_true", help="executar os cenários declarados com população comum")
     mc.add_argument("--samples", type=int, help="quantidade de casos (1–20000)")
+    mc.add_argument("--atmospheres", "--atmosphere", help="métodos separados por vírgula: configured,MAGI,ISA,GFS,profile:Atmosferas/<pasta>")
+    mc.add_argument("--jobs", type=int, help="campanhas simultâneas (jobs × workers limitado a 6 CPUs)")
+    mc.add_argument("--offline", action="store_true", help="reprocessar dados locais sem consultas de rede")
     report = subparsers.add_parser("report", help="gerar PDF de uma campanha existente")
     report.add_argument("run_id")
     report.add_argument("--project", default="neblina_1")
@@ -78,11 +79,39 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("project")
     run.add_argument("--scenario", default="nominal")
     run.add_argument("--no-report", action="store_true")
+    run.add_argument("--reference-atmosphere", action="store_true", help="selecionar explicitamente atmosfera padrão sem vento (teste offline, não reconstrução meteorológica)")
+    run.add_argument("--scenarios", help="cenários separados por vírgula")
+    run.add_argument("--atmospheres", "--atmosphere", help="métodos separados por vírgula; ISA seleciona explicitamente vento zero")
+    run.add_argument("--jobs", type=int, help="voos simultâneos (máximo 6 CPUs)")
+    run.add_argument("--offline", action="store_true")
+    batch = subparsers.add_parser("batch", help="executar projetos × cenários × atmosferas em paralelo")
+    batch.add_argument("projects", nargs="+")
+    batch.add_argument("--analysis", choices=("deterministic", "mc", "both"), default="deterministic")
+    batch.add_argument("--scenarios", default="nominal", help="lista separada por vírgula")
+    batch.add_argument("--atmospheres", "--atmosphere", default="configured", help="lista separada por vírgula; nenhum fallback entre métodos")
+    batch.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 2), help="estudos simultâneos; use 1 em máquinas pequenas")
+    batch.add_argument("--workers", type=int, default=1, help="workers por campanha MC; jobs × workers ≤ 6")
+    batch.add_argument("--samples", type=int, default=100)
+    batch.add_argument("--profile", default="debug")
+    batch.add_argument("--no-report", action="store_true")
+    batch.add_argument("--offline", action="store_true")
     check = subparsers.add_parser("check", aliases=["validate"], help="verificar entradas sem buscar meteorologia")
     check.add_argument("project")
     importer = subparsers.add_parser("import-ork", help="ler OpenRocket e salvar inventário para revisão")
     importer.add_argument("file", type=Path)
     importer.add_argument("--output", type=Path, required=True)
+    design = subparsers.add_parser("import-rocket", help="converter OpenRocket .ork ou RASAero .CDX1 para um novo projeto RocketPy")
+    design.add_argument("file", type=Path)
+    design.add_argument("--project", required=True, help="nome da nova pasta em Projetos/")
+    design.add_argument("--configuration", type=Path, help="YAML com dados complementares e arquivos de curvas")
+    complete = subparsers.add_parser("complete-ork", help="concluir importação ORK com cálculo OpenRocket e uma simulação salva")
+    complete.add_argument("project")
+    complete.add_argument("--simulation", required=True, help="nome exato da simulação salva selecionada")
+    complete.add_argument("--launch-project", required=True, help="projeto com condições de lançamento explicitamente escolhidas")
+    engine = complete.add_mutually_exclusive_group(required=True)
+    engine.add_argument("--jar", type=Path, help="JAR oficial OpenRocket 24.12; usado somente na conversão")
+    engine.add_argument("--engine-export", type=Path, help="exportação nativa prévia com metadados e hashes")
+    complete.add_argument("--sampling-rate", type=float, default=100., help="frequência numérica de avaliação da recuperação, Hz")
     reference = subparsers.add_parser("reference", help="simular uma referência identificada para comparação com voo observado")
     reference.add_argument("project")
     reference.add_argument("--variant", required=True)
@@ -93,8 +122,48 @@ def main(argv: list[str] | None = None) -> int:
     postprocess = subparsers.add_parser("postprocess", help="redesenhar gráficos offline em uma pasta nova")
     postprocess.add_argument("source", type=Path, help="pasta de execução com dados do pós-processamento")
     postprocess.add_argument("--output", type=Path, required=True)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Valide argumentos e execute comandos usando os mesmos solvers em HPC/desktop."""
+    parser = build_parser()
     args = parser.parse_args(argv)
     root = Path(args.repo_root or os.environ.get("ANTARES_FD_ROOT") or Path(__file__).resolve().parents[2]).resolve()
+    is_matrix = args.command == "batch" or (
+        args.command in {"run", "mc"} and (
+            args.atmospheres is not None or args.jobs is not None or args.offline
+            or (args.command == "run" and args.scenarios is not None)
+        )
+    )
+    if is_matrix:
+        from antares_fd.simulation.batch import execute_batch
+        from antares_fd.simulation.scenarios import SCENARIOS
+        if getattr(args, "resume", None):
+            parser.error("--resume reutiliza a atmosfera arquivada; retome sem --atmospheres/--jobs/--offline.")
+        if getattr(args, "reference_atmosphere", False):
+            parser.error("Para um lote de referência, selecione --atmospheres ISA (vento zero explícito).")
+        if getattr(args, "all_scenarios", False) and args.scenarios:
+            parser.error("Selecione --scenarios ou --all-scenarios, separadamente.")
+        scenario_names = (
+            list(SCENARIOS) if getattr(args, "all_scenarios", False)
+            else (getattr(args, "scenarios", None) or getattr(args, "scenario", "nominal")).split(",")
+        )
+        try:
+            result = execute_batch(
+                root, args.projects if args.command == "batch" else [args.project],
+                scenarios=[name.strip() for name in scenario_names],
+                atmospheres=[name.strip() for name in (args.atmospheres or "configured").split(",")],
+                analysis=args.analysis if args.command == "batch" else "mc" if args.command == "mc" else "deterministic",
+                jobs=args.jobs if args.jobs is not None else min(os.cpu_count() or 1, 2),
+                workers=args.workers if getattr(args, "workers", None) is not None else 1,
+                samples=args.samples if getattr(args, "samples", None) is not None else 100,
+                profile=getattr(args, "profile", "debug"),
+                report=not getattr(args, "no_report", False), offline=args.offline,
+            )
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        return result["exit_code"]
     if args.command == "postprocess":
         from antares_fd.reporting.postprocess import reprocess
         source, destination = args.source.resolve(), args.output.resolve()
@@ -112,7 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "run":
         from antares_fd.simulation.execute import execute_run
         try:
-            output = execute_run(root, args.project, scenario=args.scenario, report=not args.no_report)
+            options = {"reference_atmosphere": True} if args.reference_atmosphere else {}
+            output = execute_run(root, args.project, scenario=args.scenario, report=not args.no_report, **options)
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         print(output)
@@ -131,6 +201,25 @@ def main(argv: list[str] | None = None) -> int:
         with args.output.open("x", encoding="utf-8") as stream:
             yaml.safe_dump(report, stream, allow_unicode=True, sort_keys=False)
         print(args.output)
+        return 0
+    if args.command == "import-rocket":
+        from antares_fd.config.design_import import import_design
+        try:
+            output, report = import_design(root, args.file, args.project, configuration=args.configuration)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(output)
+        print("Conversão: " + report["status"])
+        print("Relatório: " + str(output / "sources/conversion.json"))
+        return 0 if report["ready_to_simulate"] else 2
+    if args.command == "complete-ork":
+        from antares_fd.config.openrocket_completion import complete_openrocket_project
+        try:
+            output = complete_openrocket_project(root,args.project,simulation_name=args.simulation,
+                launch_project=args.launch_project,jar=args.jar,engine_export=args.engine_export,sampling_rate=args.sampling_rate)
+        except (ValueError,OSError) as exc:
+            parser.error(str(exc))
+        print("Conversão concluída. Registro e backup: " + str(output))
         return 0
     if args.command == "reference":
         from antares_fd.reconstruction.models import load_model_variants

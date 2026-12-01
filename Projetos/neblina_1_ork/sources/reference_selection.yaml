@@ -1,0 +1,4 @@
+# Complemento reproduzível para importar a referência experimental escolhida.
+# Não fornece propriedades de motor ausentes nem declara validação de voo.
+schema_version: 1
+motor_config_id: 9cc4a113-5d49-4cb5-a719-706d82a645ae

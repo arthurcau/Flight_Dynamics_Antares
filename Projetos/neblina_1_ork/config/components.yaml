@@ -1,0 +1,3536 @@
+schema_version: 1
+coverage: PARTIAL
+components:
+- id: d00309ce-3b16-40fe-a38b-cfe23742fdac
+  parent_id: null
+  name: Neblina_1.9.2
+  category: other
+  included: false
+  mass_kg: null
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: null
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: rocket
+  start_m: 0.0
+  source_fields:
+    name:
+      text: Neblina_1.9.2
+      attributes: {}
+    id:
+      text: d00309ce-3b16-40fe-a38b-cfe23742fdac
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: absolute
+    position:
+      text: '0.0'
+      attributes:
+        type: absolute
+    designer:
+      text: Antares Foguetemodelismo
+      attributes: {}
+    designtype:
+      text: original
+      attributes: {}
+    motorconfiguration:
+      text: "\n      "
+      attributes:
+        configid: 3757db5c-a9d8-4def-82c9-00670ac9c852
+    referencetype:
+      text: maximum
+      attributes: {}
+  material: null
+- id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  parent_id: d00309ce-3b16-40fe-a38b-cfe23742fdac
+  name: Sustainer
+  category: other
+  included: false
+  mass_kg: null
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: null
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: stage
+  start_m: 0.0
+  source_fields:
+    name:
+      text: Sustainer
+      attributes: {}
+    id:
+      text: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+      attributes: {}
+  material: null
+- id: 5237b316-24fe-4f41-afba-024b78ac02ec
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Nose (seção curva)
+  category: structure
+  included: true
+  mass_kg: 0.607
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.55
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: nosecone
+  start_m: 0.0
+  source_fields:
+    name:
+      text: Nose (seção curva)
+      attributes: {}
+    id:
+      text: 5237b316-24fe-4f41-afba-024b78ac02ec
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '0.607'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: FDV Neblina
+      attributes:
+        type: bulk
+        density: '2300.0'
+        group: Custom
+    length:
+      text: '0.55'
+      attributes: {}
+    thickness:
+      text: '0.001'
+      attributes: {}
+    shape:
+      text: haack
+      attributes: {}
+    shapeclipped:
+      text: 'false'
+      attributes: {}
+    shapeparameter:
+      text: '0.0'
+      attributes: {}
+    aftradius:
+      text: '0.07775'
+      attributes: {}
+    aftshoulderradius:
+      text: '0.0'
+      attributes: {}
+    aftshoulderlength:
+      text: '0.0'
+      attributes: {}
+    aftshoulderthickness:
+      text: '0.0'
+      attributes: {}
+    aftshouldercapped:
+      text: 'false'
+      attributes: {}
+    isflipped:
+      text: 'false'
+      attributes: {}
+  material:
+    name: FDV Neblina
+    type: bulk
+    density: '2300.0'
+    group: Custom
+- id: 39e08ad1-7d08-4655-a2fb-2c45d413b9fc
+  parent_id: 5237b316-24fe-4f41-afba-024b78ac02ec
+  name: Nose tip
+  category: other
+  included: true
+  mass_kg: 0.252
+  axial_position_m: 0.05
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.1
+    outer_radius_m: 0.0125
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 0.0
+  source_fields:
+    name:
+      text: Nose tip
+      attributes: {}
+    id:
+      text: 39e08ad1-7d08-4655-a2fb-2c45d413b9fc
+      attributes: {}
+    appearance:
+      text: "\n                  "
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: top
+    position:
+      text: '0.0'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.252'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.1'
+      attributes: {}
+    packedradius:
+      text: '0.0125'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.252'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 41f1f871-ec92-4fcc-b3aa-d804b0884cc3
+  parent_id: 5237b316-24fe-4f41-afba-024b78ac02ec
+  name: suporte do nose tip
+  category: other
+  included: true
+  mass_kg: 0.164
+  axial_position_m: 0.115
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.03
+    outer_radius_m: 0.0275
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 0.1
+  source_fields:
+    name:
+      text: suporte do nose tip
+      attributes: {}
+    id:
+      text: 41f1f871-ec92-4fcc-b3aa-d804b0884cc3
+      attributes: {}
+    axialoffset:
+      text: '0.1'
+      attributes:
+        method: top
+    position:
+      text: '0.1'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.164'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.03'
+      attributes: {}
+    packedradius:
+      text: '0.0275'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.164'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: a690d283-ec9c-48ff-a9c9-12b384a177c1
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Nose (seção reta)
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 0.5820000000000001
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.064
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.07675
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bodytube
+  start_m: 0.55
+  source_fields:
+    name:
+      text: Nose (seção reta)
+      attributes: {}
+    id:
+      text: a690d283-ec9c-48ff-a9c9-12b384a177c1
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: FDV Neblina
+      attributes:
+        type: bulk
+        density: '2200.0'
+        group: Custom
+    length:
+      text: '0.064'
+      attributes: {}
+    thickness:
+      text: '0.0010000000000000009'
+      attributes: {}
+    radius:
+      text: '0.07775'
+      attributes: {}
+  material:
+    name: FDV Neblina
+    type: bulk
+    density: '2200.0'
+    group: Custom
+- id: 72e8d15a-42fb-4d30-843a-21996dca92d6
+  parent_id: a690d283-ec9c-48ff-a9c9-12b384a177c1
+  name: Payload 1
+  category: other
+  included: true
+  mass_kg: 4.0
+  axial_position_m: 0.463
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.254
+    outer_radius_m: 0.06000000000000002
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 0.336
+  source_fields:
+    name:
+      text: Payload 1
+      attributes: {}
+    id:
+      text: 72e8d15a-42fb-4d30-843a-21996dca92d6
+      attributes: {}
+    axialoffset:
+      text: '-0.024'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.024'
+      attributes:
+        type: bottom
+    packedlength:
+      text: '0.254'
+      attributes: {}
+    packedradius:
+      text: '0.06000000000000002'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '4.0'
+      attributes: {}
+    masscomponenttype:
+      text: payload
+      attributes: {}
+  material: null
+- id: 637036a2-6582-4807-bbf9-bc313b317181
+  parent_id: a690d283-ec9c-48ff-a9c9-12b384a177c1
+  name: Ombro
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 0.6585
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.089
+    outer_radius_m: 0.077
+    inner_radius_m: 0.076
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 0.614
+  source_fields:
+    name:
+      text: Ombro
+      attributes: {}
+    id:
+      text: 637036a2-6582-4807-bbf9-bc313b317181
+      attributes: {}
+    axialoffset:
+      text: '0.08900000000000001'
+      attributes:
+        method: bottom
+    position:
+      text: '0.08900000000000001'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Fiberglass
+      attributes:
+        type: bulk
+        density: '1850.0'
+        group: Composites
+    length:
+      text: '0.089'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.077'
+      attributes: {}
+    thickness:
+      text: '0.001'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: Fiberglass
+    type: bulk
+    density: '1850.0'
+    group: Composites
+- id: fe8e1ae6-81a0-40b2-a57e-474c506fc775
+  parent_id: 637036a2-6582-4807-bbf9-bc313b317181
+  name: Bulkhead
+  category: structure
+  included: true
+  mass_kg: 0.139
+  axial_position_m: 0.5904999999999999
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.015
+    outer_radius_m: 0.075
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bulkhead
+  start_m: 0.583
+  source_fields:
+    name:
+      text: Bulkhead
+      attributes: {}
+    id:
+      text: fe8e1ae6-81a0-40b2-a57e-474c506fc775
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '-0.105'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.105'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.139'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Nylon
+      attributes:
+        type: bulk
+        density: '1150.0'
+        group: Fibers
+    length:
+      text: '0.015'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.075'
+      attributes: {}
+  material:
+    name: Nylon
+    type: bulk
+    density: '1150.0'
+    group: Fibers
+- id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Fuselagem superior
+  category: structure
+  included: true
+  mass_kg: 1.864
+  axial_position_m: 1.0130000000000001
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.798
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.07525000000000001
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bodytube
+  start_m: 0.6140000000000001
+  source_fields:
+    name:
+      text: Fuselagem superior
+      attributes: {}
+    id:
+      text: 64ca6811-e5e0-45ce-989e-464013e13b8b
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '1.864'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: FDV NEBLINA
+      attributes:
+        type: bulk
+        density: '2300.0'
+        group: Custom
+    length:
+      text: '0.798'
+      attributes: {}
+    thickness:
+      text: '0.0024999999999999883'
+      attributes: {}
+    radius:
+      text: '0.07775'
+      attributes: {}
+  material:
+    name: FDV NEBLINA
+    type: bulk
+    density: '2300.0'
+    group: Custom
+- id: fdac7e35-c1bb-4d10-88ef-736140896dda
+  parent_id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  name: Shock Cord + conexões
+  category: other
+  included: true
+  mass_kg: 0.9453
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.20453990574055464
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: shockcord
+  start_m: 1.0824600942594456
+  source_fields:
+    name:
+      text: Shock Cord + conexões
+      attributes: {}
+    id:
+      text: fdac7e35-c1bb-4d10-88ef-736140896dda
+      attributes: {}
+    axialoffset:
+      text: '-0.125'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.125'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.9453'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.20453990574055464'
+      attributes: {}
+    packedradius:
+      text: auto 0.07525000000000001
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    cordlength:
+      text: '8.4'
+      attributes: {}
+    material:
+      text: Polipropileno 6mm
+      attributes:
+        type: line
+        density: '0.018000000000000002'
+        group: Custom
+  material:
+    name: Polipropileno 6mm
+    type: line
+    density: '0.018000000000000002'
+    group: Custom
+- id: c64c9145-384d-4f07-94e4-b643eaaa4bb0
+  parent_id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  name: Reefed parachute
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.4
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: parachute
+  start_m: 0.677
+  source_fields:
+    name:
+      text: Reefed parachute
+      attributes: {}
+    id:
+      text: c64c9145-384d-4f07-94e4-b643eaaa4bb0
+      attributes: {}
+    axialoffset:
+      text: '-0.335'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.335'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.4'
+      attributes: {}
+    packedradius:
+      text: auto 0.07525000000000001
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    cd:
+      text: '0.22'
+      attributes: {}
+    material:
+      text: Nylon ripstop 45
+      attributes:
+        type: surface
+        density: '0.045'
+        group: Custom
+    deployevent:
+      text: apogee
+      attributes: {}
+    deployaltitude:
+      text: '200.0'
+      attributes: {}
+    deploydelay:
+      text: '1.0'
+      attributes: {}
+    deploymentconfiguration:
+      text: "\n                  "
+      attributes:
+        configid: 3757db5c-a9d8-4def-82c9-00670ac9c852
+    diameter:
+      text: '1.17'
+      attributes: {}
+    linecount:
+      text: '8'
+      attributes: {}
+    linelength:
+      text: '3.6'
+      attributes: {}
+    linematerial:
+      text: Paracord 550
+      attributes:
+        type: line
+        density: '0.009000000000000001'
+        group: Custom
+  material:
+    name: Nylon ripstop 45
+    type: surface
+    density: '0.045'
+    group: Custom
+- id: 1bea1a5b-f5e7-4a61-85d2-377be625f009
+  parent_id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  name: Main Parachute + cutters
+  category: other
+  included: true
+  mass_kg: 1.325
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.4
+    outer_radius_m: 0.076
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: parachute
+  start_m: 0.677
+  source_fields:
+    name:
+      text: Main Parachute + cutters
+      attributes: {}
+    id:
+      text: 1bea1a5b-f5e7-4a61-85d2-377be625f009
+      attributes: {}
+    axialoffset:
+      text: '-0.335'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.335'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '1.325'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.4'
+      attributes: {}
+    packedradius:
+      text: '0.076'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    cd:
+      text: '0.87'
+      attributes: {}
+    material:
+      text: Nylon ripstop 45
+      attributes:
+        type: surface
+        density: '0.045'
+        group: Custom
+    deployevent:
+      text: altitude
+      attributes: {}
+    deployaltitude:
+      text: '500.0'
+      attributes: {}
+    deploydelay:
+      text: '0.0'
+      attributes: {}
+    deploymentconfiguration:
+      text: "\n                  "
+      attributes:
+        configid: 762f40bf-8445-4c6c-bc3c-401cf5e81d28
+    diameter:
+      text: '3.2'
+      attributes: {}
+    linecount:
+      text: '8'
+      attributes: {}
+    linelength:
+      text: '3.6'
+      attributes: {}
+    linematerial:
+      text: Paracord 550
+      attributes:
+        type: line
+        density: '0.009000000000000001'
+        group: Custom
+  material:
+    name: Nylon ripstop 45
+    type: surface
+    density: '0.045'
+    group: Custom
+- id: bb5a2771-34f6-4b6f-badf-c8ff99383444
+  parent_id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  name: 'VH '
+  category: other
+  included: true
+  mass_kg: 0.052000000000000005
+  axial_position_m: 1.369
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.06
+    outer_radius_m: 0.071
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.339
+  source_fields:
+    name:
+      text: 'VH '
+      attributes: {}
+    id:
+      text: bb5a2771-34f6-4b6f-badf-c8ff99383444
+      attributes: {}
+    axialoffset:
+      text: '0.725'
+      attributes:
+        method: top
+    position:
+      text: '0.725'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.052000000000000005'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.06'
+      attributes: {}
+    packedradius:
+      text: '0.071'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.052000000000000005'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: ce0f5fe2-96ee-48e7-aee4-bc5cdd3d8ab5
+  parent_id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  name: Embolo
+  category: structure
+  included: true
+  mass_kg: 0.3544
+  axial_position_m: 1.317
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.15
+    outer_radius_m: 0.075
+    inner_radius_m: 0.07400000000000001
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 1.242
+  source_fields:
+    name:
+      text: Embolo
+      attributes: {}
+    id:
+      text: ce0f5fe2-96ee-48e7-aee4-bc5cdd3d8ab5
+      attributes: {}
+    axialoffset:
+      text: '-0.02'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.02'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.3544'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: FDV Neblina
+      attributes:
+        type: bulk
+        density: '2200.0'
+        group: Custom
+    length:
+      text: '0.15'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.075'
+      attributes: {}
+    thickness:
+      text: '9.99999999999987E-4'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: FDV Neblina
+    type: bulk
+    density: '2200.0'
+    group: Custom
+- id: 50d02a79-5f85-4e0c-97ed-df5d032fdf92
+  parent_id: 64ca6811-e5e0-45ce-989e-464013e13b8b
+  name: Acoplador fêmea superior
+  category: structure
+  included: true
+  mass_kg: 0.228
+  axial_position_m: 1.3920000000000001
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.04
+    outer_radius_m: 0.07525000000000001
+    inner_radius_m: 0.07475000000000001
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 1.372
+  source_fields:
+    name:
+      text: Acoplador fêmea superior
+      attributes: {}
+    id:
+      text: 50d02a79-5f85-4e0c-97ed-df5d032fdf92
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: bottom
+    position:
+      text: '0.0'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.228'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.04'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.07525000000000001'
+      attributes: {}
+    thickness:
+      text: '5.000000000000004E-4'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: 0777f612-df19-477e-82b3-f515710269ab
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Interface
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.4205
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.017
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.07575
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bodytube
+  start_m: 1.4120000000000001
+  source_fields:
+    name:
+      text: Interface
+      attributes: {}
+    id:
+      text: 0777f612-df19-477e-82b3-f515710269ab
+      attributes: {}
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: normal
+      attributes: {}
+    material:
+      text: Cardboard
+      attributes:
+        type: bulk
+        density: '680.0'
+        group: PaperProducts
+    length:
+      text: '0.017'
+      attributes: {}
+    thickness:
+      text: '0.002'
+      attributes: {}
+    radius:
+      text: '0.07775'
+      attributes: {}
+  material:
+    name: Cardboard
+    type: bulk
+    density: '680.0'
+    group: PaperProducts
+- id: 31004030-d262-4200-913d-d7dd0b7c9926
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Fuselagem Intermediária
+  category: structure
+  included: true
+  mass_kg: 1.616
+  axial_position_m: 1.7555
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.653
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.07525
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bodytube
+  start_m: 1.429
+  source_fields:
+    name:
+      text: Fuselagem Intermediária
+      attributes: {}
+    id:
+      text: 31004030-d262-4200-913d-d7dd0b7c9926
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '1.616'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: NEBLINA
+      attributes:
+        type: bulk
+        density: '2300.0'
+        group: Custom
+    length:
+      text: '0.653'
+      attributes: {}
+    thickness:
+      text: '0.0025'
+      attributes: {}
+    radius:
+      text: '0.07775'
+      attributes: {}
+  material:
+    name: NEBLINA
+    type: bulk
+    density: '2300.0'
+    group: Custom
+- id: e64e0808-7467-4195-88b8-3457ee6e9ef9
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Camera
+  category: other
+  included: true
+  mass_kg: 0.07
+  axial_position_m: 2.0045
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.09
+    outer_radius_m: 0.045
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.9595
+  source_fields:
+    name:
+      text: Camera
+      attributes: {}
+    id:
+      text: e64e0808-7467-4195-88b8-3457ee6e9ef9
+      attributes: {}
+    axialoffset:
+      text: '-0.0325'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.0325'
+      attributes:
+        type: bottom
+    packedlength:
+      text: '0.09'
+      attributes: {}
+    packedradius:
+      text: '0.045'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.07'
+      attributes: {}
+    masscomponenttype:
+      text: tracker
+      attributes: {}
+  material: null
+- id: b99e0808-8a66-4d84-b309-31eac4d95b7b
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Acoplador macho
+  category: structure
+  included: true
+  mass_kg: 0.331
+  axial_position_m: 1.449
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.04
+    outer_radius_m: 0.07525000000000001
+    inner_radius_m: 0.068
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: tubecoupler
+  start_m: 1.429
+  source_fields:
+    name:
+      text: Acoplador macho
+      attributes: {}
+    id:
+      text: b99e0808-8a66-4d84-b309-31eac4d95b7b
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: top
+    position:
+      text: '0.0'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.331'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.04'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.07525000000000001'
+      attributes: {}
+    thickness:
+      text: '0.0072500000000000064'
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: 70cb58af-6167-4341-923b-da0d161f3dd4
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: 2x Cápsula CO2
+  category: other
+  included: true
+  mass_kg: 0.28
+  axial_position_m: 1.5190000000000001
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.12
+    outer_radius_m: 0.0125
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.459
+  source_fields:
+    name:
+      text: 2x Cápsula CO2
+      attributes: {}
+    id:
+      text: 70cb58af-6167-4341-923b-da0d161f3dd4
+      attributes: {}
+    axialoffset:
+      text: '0.03'
+      attributes:
+        method: top
+    position:
+      text: '0.03'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.28'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.12'
+      attributes: {}
+    packedradius:
+      text: '0.0125'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.28'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 39c1a57e-b513-497f-919f-490f6b02816d
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Caraga de CP
+  category: other
+  included: true
+  mass_kg: 0.007
+  axial_position_m: 1.4715
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.025
+    outer_radius_m: 0.0125
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.459
+  source_fields:
+    name:
+      text: Caraga de CP
+      attributes: {}
+    id:
+      text: 39c1a57e-b513-497f-919f-490f6b02816d
+      attributes: {}
+    axialoffset:
+      text: '0.03'
+      attributes:
+        method: top
+    position:
+      text: '0.03'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.025'
+      attributes: {}
+    packedradius:
+      text: '0.0125'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.007'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 998415f8-dfaa-427e-84a4-82af2aa14f61
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Acoplador Macho
+  category: structure
+  included: true
+  mass_kg: 0.33
+  axial_position_m: 2.062
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.04000000000000001
+    outer_radius_m: 0.07525000000000001
+    inner_radius_m: 0.068
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 2.042
+  source_fields:
+    name:
+      text: Acoplador Macho
+      attributes: {}
+    id:
+      text: 998415f8-dfaa-427e-84a4-82af2aa14f61
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: bottom
+    position:
+      text: '0.0'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.33'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.04000000000000001'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.07525000000000001'
+      attributes: {}
+    thickness:
+      text: '0.0072500000000000064'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: 949a0109-903a-4e84-9770-e453ff0c4591
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Bulkhead superior
+  category: structure
+  included: true
+  mass_kg: 0.388
+  axial_position_m: 1.439
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.02
+    outer_radius_m: 0.068
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bulkhead
+  start_m: 1.429
+  source_fields:
+    name:
+      text: Bulkhead superior
+      attributes: {}
+    id:
+      text: 949a0109-903a-4e84-9770-e453ff0c4591
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: top
+    position:
+      text: '0.0'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.388'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.02'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.068'
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Gaiola
+  category: structure
+  included: true
+  mass_kg: 0.643
+  axial_position_m: 1.757
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.65
+    outer_radius_m: 0.0675
+    inner_radius_m: 0.067
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 1.432
+  source_fields:
+    name:
+      text: Gaiola
+      attributes: {}
+    id:
+      text: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+      attributes: {}
+    axialoffset:
+      text: '0.0030000000000000027'
+      attributes:
+        method: top
+    position:
+      text: '0.0030000000000000027'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.643'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    comment:
+      text: Peso dela conta com as placas de balsa, barras roscadas, suporte de bateria,
+        coxinhas
+      attributes: {}
+    material:
+      text: Cardboard
+      attributes:
+        type: bulk
+        density: '680.0'
+        group: PaperProducts
+    length:
+      text: '0.65'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.0675'
+      attributes: {}
+    thickness:
+      text: '5.000000000000004E-4'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: Cardboard
+    type: bulk
+    density: '680.0'
+    group: PaperProducts
+- id: 78463577-8156-4944-9be7-081421b0eaa8
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: CG
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.8615
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.001
+    outer_radius_m: 0.035
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.861
+  source_fields:
+    name:
+      text: CG
+      attributes: {}
+    id:
+      text: 78463577-8156-4944-9be7-081421b0eaa8
+      attributes: {}
+    axialoffset:
+      text: '-0.22'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.22'
+      attributes:
+        type: bottom
+    packedlength:
+      text: '0.001'
+      attributes: {}
+    packedradius:
+      text: '0.035'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.0'
+      attributes: {}
+    masscomponenttype:
+      text: altimeter
+      attributes: {}
+  material: null
+- id: 5dab0747-4e04-4229-8d11-e3068ec010f0
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: 6 parafusos M6
+  category: other
+  included: true
+  mass_kg: 0.025
+  axial_position_m: 1.4469999999999998
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.01
+    outer_radius_m: 0.005
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.442
+  source_fields:
+    name:
+      text: 6 parafusos M6
+      attributes: {}
+    id:
+      text: 5dab0747-4e04-4229-8d11-e3068ec010f0
+      attributes: {}
+    axialoffset:
+      text: '0.01'
+      attributes:
+        method: top
+    position:
+      text: '0.01'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.01'
+      attributes: {}
+    packedradius:
+      text: '0.005'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.025'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: e9782fa1-5dc7-461a-8674-ea476f802c45
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: 6x Porca M6 + 6x arruela M6
+  category: other
+  included: true
+  mass_kg: 0.02
+  axial_position_m: 1.7069999999999999
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.01
+    outer_radius_m: 0.005
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.702
+  source_fields:
+    name:
+      text: 6x Porca M6 + 6x arruela M6
+      attributes: {}
+    id:
+      text: e9782fa1-5dc7-461a-8674-ea476f802c45
+      attributes: {}
+    axialoffset:
+      text: '0.27'
+      attributes:
+        method: top
+    position:
+      text: '0.27'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.01'
+      attributes: {}
+    packedradius:
+      text: '0.005'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.02'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 32970642-6e7c-43ba-a024-24fdd329f7e3
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: 6x Porca M6 + 6x Arruela M6
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.9269999999999998
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.01
+    outer_radius_m: 0.005
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.922
+  source_fields:
+    name:
+      text: 6x Porca M6 + 6x Arruela M6
+      attributes: {}
+    id:
+      text: 32970642-6e7c-43ba-a024-24fdd329f7e3
+      attributes: {}
+    axialoffset:
+      text: '0.49'
+      attributes:
+        method: top
+    position:
+      text: '0.49'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.01'
+      attributes: {}
+    packedradius:
+      text: '0.005'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.0'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 939ae705-9708-42d4-93f3-b5ea9ad4ef53
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: 6x Parafuso M5
+  category: other
+  included: true
+  mass_kg: 0.015
+  axial_position_m: 2.047
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.01
+    outer_radius_m: 0.005
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 2.0420000000000003
+  source_fields:
+    name:
+      text: 6x Parafuso M5
+      attributes: {}
+    id:
+      text: 939ae705-9708-42d4-93f3-b5ea9ad4ef53
+      attributes: {}
+    axialoffset:
+      text: '-0.03'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.03'
+      attributes:
+        type: bottom
+    packedlength:
+      text: '0.01'
+      attributes: {}
+    packedradius:
+      text: '0.005'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.015'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 3f24add2-e223-4fcb-8315-998599e5bb59
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: 3x barra roscada
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.737
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.6100000000000001
+    outer_radius_m: 0.005
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.432
+  source_fields:
+    name:
+      text: 3x barra roscada
+      attributes: {}
+    id:
+      text: 3f24add2-e223-4fcb-8315-998599e5bb59
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: top
+    position:
+      text: '0.0'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.6100000000000001'
+      attributes: {}
+    packedradius:
+      text: '0.005'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.0'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 22fcbd6b-62c4-40e8-b145-b6c5c4265cbd
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: BH intermediário
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.9229999999999998
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.008
+    outer_radius_m: 0.067
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bulkhead
+  start_m: 1.9189999999999998
+  source_fields:
+    name:
+      text: BH intermediário
+      attributes: {}
+    id:
+      text: 22fcbd6b-62c4-40e8-b145-b6c5c4265cbd
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '-0.155'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.155'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Balsa
+      attributes:
+        type: bulk
+        density: '170.0'
+        group: Woods
+    length:
+      text: '0.008'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.067'
+      attributes: {}
+  material:
+    name: Balsa
+    type: bulk
+    density: '170.0'
+    group: Woods
+- id: 60339d34-6a04-453d-8985-a0242efa9cb5
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: EasyMIni
+  category: other
+  included: true
+  mass_kg: 0.006500000000000001
+  axial_position_m: 1.7845
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.025
+    outer_radius_m: 0.0125
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.772
+  source_fields:
+    name:
+      text: EasyMIni
+      attributes: {}
+    id:
+      text: 60339d34-6a04-453d-8985-a0242efa9cb5
+      attributes: {}
+    axialoffset:
+      text: '0.34'
+      attributes:
+        method: top
+    position:
+      text: '0.34'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.025'
+      attributes: {}
+    packedradius:
+      text: '0.0125'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.006500000000000001'
+      attributes: {}
+    masscomponenttype:
+      text: flightcomputer
+      attributes: {}
+  material: null
+- id: 15452a35-0f8d-4844-98b1-f95711009e61
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: Placa de suporte
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.814
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.2
+    outer_radius_m: 0.0725
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.714
+  source_fields:
+    name:
+      text: Placa de suporte
+      attributes: {}
+    id:
+      text: 15452a35-0f8d-4844-98b1-f95711009e61
+      attributes: {}
+    axialoffset:
+      text: '-0.16800000000000004'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.16800000000000004'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.2'
+      attributes: {}
+    packedradius:
+      text: '0.0725'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.0'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: bcc4ab62-4fed-4bf4-b5c3-154ddd7d5432
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: PCB SRAD Araçapu
+  category: other
+  included: true
+  mass_kg: 0.1333
+  axial_position_m: 1.822
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.12
+    outer_radius_m: 0.06849999999999999
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.762
+  source_fields:
+    name:
+      text: PCB SRAD Araçapu
+      attributes: {}
+    id:
+      text: bcc4ab62-4fed-4bf4-b5c3-154ddd7d5432
+      attributes: {}
+    axialoffset:
+      text: '-0.19999999999999996'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.19999999999999996'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.1333'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.12'
+      attributes: {}
+    packedradius:
+      text: '0.06849999999999999'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.1333'
+      attributes: {}
+    masscomponenttype:
+      text: flightcomputer
+      attributes: {}
+  material: null
+- id: af0852c5-d9f9-4dae-8375-82244fbf5bf4
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: BH intermediário
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 1.706
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.008
+    outer_radius_m: 0.067
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bulkhead
+  start_m: 1.702
+  source_fields:
+    name:
+      text: BH intermediário
+      attributes: {}
+    id:
+      text: af0852c5-d9f9-4dae-8375-82244fbf5bf4
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '-0.37199999999999994'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.37199999999999994'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Balsa
+      attributes:
+        type: bulk
+        density: '170.0'
+        group: Woods
+    length:
+      text: '0.008'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.067'
+      attributes: {}
+  material:
+    name: Balsa
+    type: bulk
+    density: '170.0'
+    group: Woods
+- id: 6fb3bea4-a598-400c-93ef-be39dd944570
+  parent_id: 06e47fdd-e2eb-4933-88e6-e363732f0c6b
+  name: Bateria da Arapaçu
+  category: other
+  included: true
+  mass_kg: 0.151
+  axial_position_m: 1.982
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.10000000000000003
+    outer_radius_m: 0.045
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 1.932
+  source_fields:
+    name:
+      text: Bateria da Arapaçu
+      attributes: {}
+    id:
+      text: 6fb3bea4-a598-400c-93ef-be39dd944570
+      attributes: {}
+    axialoffset:
+      text: '0.5'
+      attributes:
+        method: top
+    position:
+      text: '0.5'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.151'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.10000000000000003'
+      attributes: {}
+    packedradius:
+      text: '0.045'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.151'
+      attributes: {}
+    masscomponenttype:
+      text: battery
+      attributes: {}
+  material: null
+- id: 69d762b3-e13a-4977-949e-a937c938c49c
+  parent_id: 31004030-d262-4200-913d-d7dd0b7c9926
+  name: Bulkhead inferior
+  category: structure
+  included: true
+  mass_kg: 0.2155
+  axial_position_m: 2.0620000000000003
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.02
+    outer_radius_m: 0.068
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bulkhead
+  start_m: 2.0520000000000005
+  source_fields:
+    name:
+      text: Bulkhead inferior
+      attributes: {}
+    id:
+      text: 69d762b3-e13a-4977-949e-a937c938c49c
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '-0.01'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.01'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.2155'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.02'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.068'
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: b6598b31-6ab4-466e-a104-26f7ed383736
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Interface
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 2.0905
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.017
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.075
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bodytube
+  start_m: 2.082
+  source_fields:
+    name:
+      text: Interface
+      attributes: {}
+    id:
+      text: b6598b31-6ab4-466e-a104-26f7ed383736
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: Cardboard
+      attributes:
+        type: bulk
+        density: '680.0'
+        group: PaperProducts
+    length:
+      text: '0.017'
+      attributes: {}
+    thickness:
+      text: '0.0027500000000000024'
+      attributes: {}
+    radius:
+      text: '0.07775'
+      attributes: {}
+  material:
+    name: Cardboard
+    type: bulk
+    density: '680.0'
+    group: PaperProducts
+- id: 1ae58d92-acb9-40d6-bc49-3955f83e780a
+  parent_id: b6598b31-6ab4-466e-a104-26f7ed383736
+  name: 6x Parafuso M6
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 2.0919999999999996
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.01
+    outer_radius_m: 0.005
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 2.0869999999999997
+  source_fields:
+    name:
+      text: 6x Parafuso M6
+      attributes: {}
+    id:
+      text: 1ae58d92-acb9-40d6-bc49-3955f83e780a
+      attributes: {}
+    axialoffset:
+      text: '0.005'
+      attributes:
+        method: top
+    position:
+      text: '0.005'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.01'
+      attributes: {}
+    packedradius:
+      text: '0.005'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.0'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Fuselagem inferior
+  category: structure
+  included: true
+  mass_kg: 1.454
+  axial_position_m: 2.4055
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.613
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.07525000000000001
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bodytube
+  start_m: 2.0989999999999998
+  source_fields:
+    name:
+      text: Fuselagem inferior
+      attributes: {}
+    id:
+      text: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '1.454'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: NEBLINA
+      attributes:
+        type: bulk
+        density: '2300.0'
+        group: Custom
+    length:
+      text: '0.613'
+      attributes: {}
+    thickness:
+      text: '0.0024999999999999883'
+      attributes: {}
+    radius:
+      text: '0.07775'
+      attributes: {}
+  material:
+    name: NEBLINA
+    type: bulk
+    density: '2300.0'
+    group: Custom
+- id: 4fb81b3f-d752-4c22-9a62-0b3ecff43dbd
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: Acoplador Femea
+  category: structure
+  included: true
+  mass_kg: 0.23900000000000002
+  axial_position_m: 2.1239999999999997
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.05
+    outer_radius_m: 0.075
+    inner_radius_m: 0.06774999999999999
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 2.0989999999999998
+  source_fields:
+    name:
+      text: Acoplador Femea
+      attributes: {}
+    id:
+      text: 4fb81b3f-d752-4c22-9a62-0b3ecff43dbd
+      attributes: {}
+    axialoffset:
+      text: '0.0'
+      attributes:
+        method: top
+    position:
+      text: '0.0'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.23900000000000002'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Cardboard
+      attributes:
+        type: bulk
+        density: '680.0'
+        group: PaperProducts
+    length:
+      text: '0.05'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.075'
+      attributes: {}
+    thickness:
+      text: '0.00725'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: Cardboard
+    type: bulk
+    density: '680.0'
+    group: PaperProducts
+- id: 9a07bba7-6ddf-42f4-bf79-c80730a3d1fd
+  parent_id: 4fb81b3f-d752-4c22-9a62-0b3ecff43dbd
+  name: Thrustplate
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 2.1214999999999997
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.025
+    outer_radius_m: 0.068
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: bulkhead
+  start_m: 2.1089999999999995
+  source_fields:
+    name:
+      text: Thrustplate
+      attributes: {}
+    id:
+      text: 9a07bba7-6ddf-42f4-bf79-c80730a3d1fd
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '0.01'
+      attributes:
+        method: top
+    position:
+      text: '0.01'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Cardboard
+      attributes:
+        type: bulk
+        density: '680.0'
+        group: PaperProducts
+    length:
+      text: '0.025'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.068'
+      attributes: {}
+  material:
+    name: Cardboard
+    type: bulk
+    density: '680.0'
+    group: PaperProducts
+- id: 9abb3cee-6667-4aed-bc7b-b5007fb80f3d
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: Thrust plate
+  category: other
+  included: true
+  mass_kg: 0.976
+  axial_position_m: 2.133
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.062000000000000006
+    outer_radius_m: 0.07
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 2.106
+  source_fields:
+    name:
+      text: Thrust plate
+      attributes: {}
+    id:
+      text: 9abb3cee-6667-4aed-bc7b-b5007fb80f3d
+      attributes: {}
+    axialoffset:
+      text: '0.006999999999999999'
+      attributes:
+        method: top
+    position:
+      text: '0.006999999999999999'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.976'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    overridecg:
+      text: '0.027000000000000003'
+      attributes: {}
+    overridesubcomponentscg:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.062000000000000006'
+      attributes: {}
+    packedradius:
+      text: '0.07'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.976'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 3f21f7a9-ea9a-4aea-b2ef-5e58f5d8661b
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: Camara de combustão
+  category: structure
+  included: true
+  mass_kg: 3.432
+  axial_position_m: 2.4398999999999997
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.6437999999999999
+    outer_radius_m: 0.0698
+    inner_radius_m: 0.06570000000000001
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 2.118
+  source_fields:
+    name:
+      text: Camara de combustão
+      attributes: {}
+    id:
+      text: 3f21f7a9-ea9a-4aea-b2ef-5e58f5d8661b
+      attributes: {}
+    axialoffset:
+      text: '0.019'
+      attributes:
+        method: top
+    position:
+      text: '0.019'
+      attributes:
+        type: top
+    overridemass:
+      text: '3.432'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.6437999999999999'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.0698'
+      attributes: {}
+    thickness:
+      text: '0.0040999999999999995'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+    motormount:
+      text: "\n                  "
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: 4d296f9c-2cb1-401d-a2b4-c902f3b606fa
+  parent_id: 3f21f7a9-ea9a-4aea-b2ef-5e58f5d8661b
+  name: Isolante
+  category: structure
+  included: true
+  mass_kg: 0.6920000000000001
+  axial_position_m: 2.4543
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.495
+    outer_radius_m: 0.06
+    inner_radius_m: 0.057999999999999996
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: innertube
+  start_m: 2.2068
+  source_fields:
+    name:
+      text: Isolante
+      attributes: {}
+    id:
+      text: 4d296f9c-2cb1-401d-a2b4-c902f3b606fa
+      attributes: {}
+    axialoffset:
+      text: '-0.06'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.06'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.6920000000000001'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    material:
+      text: Cardboard
+      attributes:
+        type: bulk
+        density: '680.0'
+        group: PaperProducts
+    length:
+      text: '0.495'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.06'
+      attributes: {}
+    thickness:
+      text: '0.002'
+      attributes: {}
+    clusterconfiguration:
+      text: single
+      attributes: {}
+    clusterscale:
+      text: '1.0'
+      attributes: {}
+    clusterrotation:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: Cardboard
+    type: bulk
+    density: '680.0'
+    group: PaperProducts
+- id: e2a4f467-aa43-4380-af57-190c3c31f212
+  parent_id: 3f21f7a9-ea9a-4aea-b2ef-5e58f5d8661b
+  name: Bocal
+  category: other
+  included: true
+  mass_kg: 3.017
+  axial_position_m: 2.843
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.19430000000000003
+    outer_radius_m: 0.062
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 2.723
+  source_fields:
+    name:
+      text: Bocal
+      attributes: {}
+    id:
+      text: e2a4f467-aa43-4380-af57-190c3c31f212
+      attributes: {}
+    axialoffset:
+      text: '0.605'
+      attributes:
+        method: top
+    position:
+      text: '0.605'
+      attributes:
+        type: top
+    overridemass:
+      text: '3.017'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    overridecg:
+      text: '0.12'
+      attributes: {}
+    overridesubcomponentscg:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.19430000000000003'
+      attributes: {}
+    packedradius:
+      text: '0.062'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '3.017'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: 930efea9-1ba4-4ed4-9580-cc5d0a2dfbe3
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: Conjunto de aletas trapezoidaisc
+  category: structure
+  included: true
+  mass_kg: 0.28
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.3
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: trapezoidfinset
+  start_m: 2.522
+  source_fields:
+    name:
+      text: Conjunto de aletas trapezoidaisc
+      attributes: {}
+    id:
+      text: 930efea9-1ba4-4ed4-9580-cc5d0a2dfbe3
+      attributes: {}
+    appearance:
+      text: "\n                  "
+      attributes: {}
+    instancecount:
+      text: '4'
+      attributes: {}
+    fincount:
+      text: '4'
+      attributes: {}
+    radiusoffset:
+      text: '0.0'
+      attributes:
+        method: surface
+    angleoffset:
+      text: '0.0'
+      attributes:
+        method: relative
+    rotation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '0.11'
+      attributes:
+        method: bottom
+    position:
+      text: '0.11'
+      attributes:
+        type: bottom
+    overridemass:
+      text: '0.28'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: optimum
+      attributes: {}
+    material:
+      text: PVC foam + CFRP
+      attributes:
+        type: bulk
+        density: '299.0'
+        group: Custom
+    thickness:
+      text: '0.00936'
+      attributes: {}
+    crosssection:
+      text: rounded
+      attributes: {}
+    cant:
+      text: '0.0'
+      attributes: {}
+    filletradius:
+      text: '0.008'
+      attributes: {}
+    filletmaterial:
+      text: Adesivo AR345
+      attributes:
+        type: bulk
+        density: '1040.0'
+        group: Custom
+    rootchord:
+      text: '0.3'
+      attributes: {}
+    tipchord:
+      text: '0.075'
+      attributes: {}
+    sweeplength:
+      text: '0.20259811074101572'
+      attributes: {}
+    height:
+      text: '0.17'
+      attributes: {}
+  material:
+    name: PVC foam + CFRP
+    type: bulk
+    density: '299.0'
+    group: Custom
+- id: 4c3391ee-7744-4abc-9d24-5324dd34c856
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: Rail guide
+  category: other
+  included: true
+  mass_kg: null
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.0
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: railbutton
+  start_m: 2.6755
+  source_fields:
+    name:
+      text: Rail guide
+      attributes: {}
+    id:
+      text: 4c3391ee-7744-4abc-9d24-5324dd34c856
+      attributes: {}
+    instancecount:
+      text: '2'
+      attributes: {}
+    instanceseparation:
+      text: '-0.8'
+      attributes: {}
+    angleoffset:
+      text: '45.0'
+      attributes:
+        method: relative
+    axialoffset:
+      text: '0.27'
+      attributes:
+        method: middle
+    position:
+      text: '0.27'
+      attributes:
+        type: middle
+    finish:
+      text: optimum
+      attributes: {}
+    material:
+      text: PETG - 100% infill
+      attributes:
+        type: bulk
+        density: '1250.0'
+        group: Plastics
+    outerdiameter:
+      text: '0.01'
+      attributes: {}
+    innerdiameter:
+      text: '0.005'
+      attributes: {}
+    height:
+      text: '0.01'
+      attributes: {}
+    baseheight:
+      text: '0.003'
+      attributes: {}
+    flangeheight:
+      text: '0.003'
+      attributes: {}
+    screwheight:
+      text: '0.0'
+      attributes: {}
+  material:
+    name: PETG - 100% infill
+    type: bulk
+    density: '1250.0'
+    group: Plastics
+- id: 6610e052-3382-4d46-955b-c79abbed73bf
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: Anel centralizador
+  category: structure
+  included: true
+  mass_kg: 0.144646544133459
+  axial_position_m: 2.6759999999999997
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.012
+    outer_radius_m: 0.07775
+    inner_radius_m: 0.068
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: centeringring
+  start_m: 2.67
+  source_fields:
+    name:
+      text: Anel centralizador
+      attributes: {}
+    id:
+      text: 6610e052-3382-4d46-955b-c79abbed73bf
+      attributes: {}
+    instancecount:
+      text: '1'
+      attributes: {}
+    instanceseparation:
+      text: '0.0'
+      attributes: {}
+    axialoffset:
+      text: '-0.03'
+      attributes:
+        method: bottom
+    position:
+      text: '-0.03'
+      attributes:
+        type: bottom
+    material:
+      text: Aluminum
+      attributes:
+        type: bulk
+        density: '2700.0'
+        group: Metals
+    length:
+      text: '0.012'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    outerradius:
+      text: '0.07775'
+      attributes: {}
+    innerradius:
+      text: '0.068'
+      attributes: {}
+  material:
+    name: Aluminum
+    type: bulk
+    density: '2700.0'
+    group: Metals
+- id: 3601d87f-37f0-4c32-a127-6f7872026630
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: 12x Parafuso M8
+  category: other
+  included: true
+  mass_kg: 0.327
+  axial_position_m: 2.1405
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.025
+    outer_radius_m: 0.0125
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 2.1279999999999997
+  source_fields:
+    name:
+      text: 12x Parafuso M8
+      attributes: {}
+    id:
+      text: 3601d87f-37f0-4c32-a127-6f7872026630
+      attributes: {}
+    axialoffset:
+      text: '0.02900000000000001'
+      attributes:
+        method: top
+    position:
+      text: '0.02900000000000001'
+      attributes:
+        type: top
+    overridemass:
+      text: '0.327'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    packedlength:
+      text: '0.025'
+      attributes: {}
+    packedradius:
+      text: '0.0125'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.327'
+      attributes: {}
+    masscomponenttype:
+      text: masscomponent
+      attributes: {}
+  material: null
+- id: cc9c7fc8-e850-41cd-9157-8210b50db731
+  parent_id: 3f83e963-b0c6-4e8e-85ca-28f11fb0ae49
+  name: CP
+  category: other
+  included: true
+  mass_kg: 0.0
+  axial_position_m: 2.2085
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: hollow_cylinder
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.001
+    outer_radius_m: 0.0385
+    inner_radius_m: 0
+  provenance:
+    type: CALCULATED
+    source: OpenRocket
+  source_type: masscomponent
+  start_m: 2.2079999999999997
+  source_fields:
+    name:
+      text: CP
+      attributes: {}
+    id:
+      text: cc9c7fc8-e850-41cd-9157-8210b50db731
+      attributes: {}
+    axialoffset:
+      text: '0.109'
+      attributes:
+        method: top
+    position:
+      text: '0.109'
+      attributes:
+        type: top
+    packedlength:
+      text: '0.001'
+      attributes: {}
+    packedradius:
+      text: '0.0385'
+      attributes: {}
+    radialposition:
+      text: '0.0'
+      attributes: {}
+    radialdirection:
+      text: '0.0'
+      attributes: {}
+    mass:
+      text: '0.0'
+      attributes: {}
+    masscomponenttype:
+      text: altimeter
+      attributes: {}
+  material: null
+- id: d16fe9ba-a127-4597-bc56-0a99630e2f01
+  parent_id: 2be6eb59-86eb-43e9-87fa-0dd4ee1df94d
+  name: Tail cone
+  category: structure
+  included: true
+  mass_kg: 0.0
+  axial_position_m: null
+  radial_position_m:
+  - 0.0
+  - 0.0
+  inertia_model: provided
+  inertia_kg_m2: null
+  geometry:
+    length_m: 0.20800000000000002
+    outer_radius_m: null
+    inner_radius_m: null
+  provenance:
+    type: UNKNOWN
+    source: OpenRocket
+  source_type: transition
+  start_m: 2.7119999999999997
+  source_fields:
+    name:
+      text: Tail cone
+      attributes: {}
+    id:
+      text: d16fe9ba-a127-4597-bc56-0a99630e2f01
+      attributes: {}
+    appearance:
+      text: "\n              "
+      attributes: {}
+    overridemass:
+      text: '0.0'
+      attributes: {}
+    overridesubcomponentsmass:
+      text: 'false'
+      attributes: {}
+    finish:
+      text: smooth
+      attributes: {}
+    material:
+      text: FDV Neblina
+      attributes:
+        type: bulk
+        density: '2200.0'
+        group: Custom
+    length:
+      text: '0.20800000000000002'
+      attributes: {}
+    thickness:
+      text: '0.002'
+      attributes: {}
+    shape:
+      text: ellipsoid
+      attributes: {}
+    shapeclipped:
+      text: 'true'
+      attributes: {}
+    foreradius:
+      text: '0.07775'
+      attributes: {}
+    aftradius:
+      text: '0.05'
+      attributes: {}
+    foreshoulderradius:
+      text: '0.0'
+      attributes: {}
+    foreshoulderlength:
+      text: '0.0'
+      attributes: {}
+    foreshoulderthickness:
+      text: '0.0'
+      attributes: {}
+    foreshouldercapped:
+      text: 'false'
+      attributes: {}
+    aftshoulderradius:
+      text: '0.0'
+      attributes: {}
+    aftshoulderlength:
+      text: '0.0'
+      attributes: {}
+    aftshoulderthickness:
+      text: '0.0'
+      attributes: {}
+    aftshouldercapped:
+      text: 'false'
+      attributes: {}
+  material:
+    name: FDV Neblina
+    type: bulk
+    density: '2200.0'
+    group: Custom

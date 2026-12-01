@@ -25,7 +25,8 @@ SCIENCE = ["Solvers/Testes/unit/test_scientific_physics.py",
            "Solvers/Testes/unit/test_verification_routine.py"]
 REUSED = ["test_components_platform.py", "test_numerical_audit_fixes.py",
           "test_external_atmospheric_profile.py", "test_scenarios_and_pairing.py",
-          "test_postprocess.py", "test_metrics_provenance.py"]
+          "test_postprocess.py", "test_metrics_provenance.py", "test_vibration.py", "test_design_import.py",
+          "test_batch.py", "test_launcher_selection.py", "test_desktop_commands.py"]
 
 
 def local_host(host):
@@ -138,7 +139,10 @@ def commands(profile, output):
         return [[sys.executable, str(HERE / "verificar.py"), "--_script", str(p)] for p in scripts]
     targets = SCIENCE + ["Solvers/Testes/unit/" + name for name in REUSED]
     if profile == "cientifico":
-        targets.append("Solvers/Testes/integration/test_scientific_reproducibility.py")
+        targets.extend(["Solvers/Testes/integration/test_scientific_reproducibility.py",
+                        "Solvers/Testes/integration/test_vibration_flight.py",
+                        "Solvers/Testes/integration/test_design_import_flight.py",
+                        "Solvers/Testes/integration/test_atmosphere_selection.py"])
     elif profile == "completo":
         targets = []  # pytest.ini mantém a coleção existente, incluindo MAGI.
     return [[sys.executable, "-m", "pytest", "-q", "--offline-verification",

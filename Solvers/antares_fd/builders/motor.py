@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import numpy as np
-from rocketpy import SolidMotor
+from rocketpy import SolidMotor, GenericMotor
 from rocketpy.motors.motor import Motor
 
 from antares_fd.config.exceptions import ConfigurationError
@@ -38,10 +38,15 @@ def _thrust_source(source, project_dir):
 
 
 def build_motor(config, project_dir: Path):
-    """Build a SolidMotor; reject missing data and non-finite mass/impulse."""
+    """Construa SolidMotor ou GenericMotor com curva e propriedades explícitas.
+
+    GenericMotor representa empuxo e massa de propelente sem inventar grãos.
+    Sua câmara cilíndrica é uma aproximação de inércia documentada pelo importador.
+    """
     if not config:
         raise ConfigurationError("motor configuration is missing. A motor.yaml file is required.")
-    if config.get("type", "solid").lower() != "solid":
+    kind = config.get("type", "solid").lower()
+    if kind not in {"solid", "generic"}:
         raise ConfigurationError(f"Unsupported motor type: {config.get('type')}")
     required = (
         "thrust_source", "dry_mass", "dry_inertia",
@@ -49,9 +54,13 @@ def build_motor(config, project_dir: Path):
         "grain_number", "grain_separation", "grain_density", "grain_outer_radius",
         "grain_initial_inner_radius", "grain_initial_height", "nozzle_radius", "throat_radius",
     )
+    if kind == "generic":
+        required = ("thrust_source", "dry_mass", "dry_inertia", "center_of_dry_mass_position",
+                    "chamber_radius", "chamber_height", "chamber_position", "propellant_initial_mass", "nozzle_radius")
+    name = "GenericMotor" if kind == "generic" else "SolidMotor"
     missing = [key for key in required if config.get(key) is None]
     if missing:
-        raise ConfigurationError(f"Failed to build SolidMotor: required motor fields: {', '.join(missing)}")
+        raise ConfigurationError(f"Failed to build {name}: required motor fields: {', '.join(missing)}")
     kwargs = {key: config[key] for key in required}
     if config.get("burn_time") is not None:
         kwargs["burn_time"] = config["burn_time"]
@@ -60,7 +69,13 @@ def build_motor(config, project_dir: Path):
             kwargs[key] = config[key]
     try:
         kwargs["thrust_source"] = _thrust_source(config["thrust_source"], project_dir)
-        motor = SolidMotor(**kwargs)
+        if kind == "generic":
+            for key in ("chamber_radius", "chamber_height", "propellant_initial_mass"):
+                if isinstance(kwargs[key],bool) or not np.isfinite(kwargs[key]) or kwargs[key] <= 0:
+                    raise ValueError(f"{key} must be positive and finite")
+            if kwargs['dry_mass'] < 0 or kwargs['nozzle_radius'] < 0:
+                raise ValueError('dry_mass and nozzle_radius must be nonnegative')
+        motor = (GenericMotor if kind == "generic" else SolidMotor)(**kwargs)
         times = np.unique(np.r_[motor.thrust.source[:, 0], motor.burn_time])
         values = np.r_[motor.total_impulse, motor.propellant_initial_mass,
                        motor.thrust(times), motor.propellant_mass(times),
@@ -68,5 +83,5 @@ def build_motor(config, project_dir: Path):
         if not np.isfinite(values).all() or motor.total_impulse <= 0:
             raise ValueError("thrust, impulse and propellant mass/flow must be finite; impulse must be positive")
     except (TypeError, ValueError, IndexError) as exc:
-        raise ConfigurationError(f"Failed to build SolidMotor: {exc}") from exc
+        raise ConfigurationError(f"Failed to build {name}: {exc}") from exc
     return motor

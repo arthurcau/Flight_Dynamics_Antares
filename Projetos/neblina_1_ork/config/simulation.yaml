@@ -1,0 +1,4 @@
+schema_version: 1
+simulation:
+  max_time_step: 0.05
+  max_time: 1200.0

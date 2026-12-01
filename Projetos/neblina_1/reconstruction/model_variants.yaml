@@ -29,6 +29,12 @@ variants:
     runnable: false
     configuration: null
     evidence:
+      - claim: The user confirmed Neblina_v1.9.2.ork represents the physical assembly flown at LASC 2026, including the 4 kg payload and recovery. Its SHA-256 is 3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca. This does not select a saved motor/recovery simulation configuration or establish experimental validation.
+        origin: POSTFLIGHT_IDENTIFIED
+        source: Projetos/neblina_1_ork/sources/as_flown_confirmation.yaml; Projetos/neblina_1_ork/sources/original.ork
+      - claim: The user identified Nominal_experimental (configuration 9cc4a113-5d49-4cb5-a719-706d82a645ae, Yaripo_teste__est_2) as derived from the real static-fire test and the closest available propulsion reference to flight; Nominal Flight (Yaripo_2.1) is a simulated motor prediction. Cached trajectories remain simulated, and exact flown-motor equivalence is not established.
+        origin: POSTFLIGHT_IDENTIFIED
+        source: Projetos/neblina_1_ork/sources/propulsion_reference.yaml
       - claim: Current launch configuration explicitly marks its date and time as planned.
         origin: MODELED
         source: projects/neblina_1/config/launch.yaml
@@ -37,9 +43,10 @@ variants:
         source: projects/neblina_1/config/environment.yaml; projects/neblina_1/config/launch.yaml
     missing_evidence:
       - Actual launch time, rail inclination and heading, with source and uncertainty.
-      - As-flown mass, center of gravity, inertia and configuration differences with measurement records.
+      - Reconcile mass, center of gravity and inertia of the confirmed ORK assembly with the RocketPy motor mass boundary; distinguish design values and cached simulation outputs from independent measurements.
       - Archived actual-day atmospheric profile or documented weather reconstruction.
-      - Evidence that the selected motor curve represents the flown motor.
+      - Reconcile the exact static-fire curve file/version, time origin and inconsistent RASP mass header for the identified experimental propulsion reference; quantify representativeness for the flown motor and confirm recovery parameters separately.
+      - Complete the RocketPy conversion, including the elliptical tail cone, before declaring this baseline runnable.
     identified_changes: []
 
   - id: NEBLINA1_POSTFLIGHT_RECONSTRUCTION

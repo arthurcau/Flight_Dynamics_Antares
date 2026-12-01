@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 
 from antares_fd.cli import main
+from antares_fd.config.check import format_project_issues, validate_project
+from antares_fd.environment.selection import menu_methods
 from antares_fd.simulation.scenarios import SCENARIOS
 
 
@@ -58,8 +61,17 @@ def interactive(root: Path) -> int:
             "Nenhum foguete configurado. Copie Projetos/Modelo e preencha seus dados."
         )
         return 1
-    print("\nANTARES — simulações\nUse 0 em uma seleção para cancelar.\n\nFoguete:")
-    project = projects[_choice("Foguete: ", [path.name for path in projects])[0]]
+    checks = {path.name: validate_project(root, path.name, environment_override={"type": "standard_atmosphere"}) for path in projects}
+    print("\nANTARES — simulações\nUse vírgulas para selecionar vários itens; 0 cancela.\n\nFoguetes:")
+    labels = [path.name + (" [entradas pendentes]" if not checks[path.name]["valid"] else "") for path in projects]
+    selected_projects = [projects[i] for i in _choice("Foguetes: ", labels, multiple=True)]
+    blocked = [path for path in selected_projects if not checks[path.name]["valid"]]
+    for path in blocked:
+        print("\n" + format_project_issues(checks[path.name], path))
+    if len(blocked) == len(selected_projects):
+        return 1
+    if blocked:
+        print("\nOs projetos pendentes serão registrados como bloqueados; os demais continuarão.")
     print("\nAnálises:")
     mode = _choice("Análise: ", ["Determinística", "Monte Carlo", "Ambas"])[0]
     print("\nCenários (números separados por vírgula ou 'todos'):")
@@ -75,36 +87,22 @@ def interactive(root: Path) -> int:
         "Cenários: ", [names.get(name, name) for name in scenario_ids], multiple=True
     )
     scenarios = [scenario_ids[index] for index in selected]
-    samples = workers = None
+    print("\nAtmosferas (cada seleção será executada separadamente):")
+    methods = menu_methods(selected_projects)
+    selected_methods = _choice("Atmosferas: ", [label for _, label in methods], multiple=True)
+    atmospheres = [methods[i][0] for i in selected_methods]
+    limit = min(os.cpu_count() or 1, 6)
+    jobs = _integer("Estudos simultâneos", min(2, limit), limit)
+    samples, workers = 100, 1
     if mode in {1, 2}:
         samples = _integer("Casos Monte Carlo", 100, 20000)
-        workers = _integer("Workers", 1, 6)
-    print(f"\nFoguete: {project.name}\nCenários: {', '.join(scenarios)}")
-    prefix = ["--repo-root", str(root)]
-    if mode in {0, 2}:
-        for scenario in scenarios:
-            print(f"\nDeterminístico: {scenario}", flush=True)
-            result = main(prefix + ["run", project.name, "--scenario", scenario])
-            if result:
-                return result
-    if mode in {1, 2}:
-        print(
-            "\nMonte Carlo com população comum entre os cenários selecionados.",
-            flush=True,
-        )
-        return main(
-            prefix
-            + [
-                "mc",
-                project.name,
-                "--scenarios",
-                ",".join(scenarios),
-                "--samples",
-                str(samples),
-                "--workers",
-                str(workers),
-                "--profile",
-                "debug",
-            ]
-        )
-    return 0
+        workers = _integer("Workers por campanha Monte Carlo", 1, max(1, limit // jobs))
+        print("População Monte Carlo comum entre cenários e mesma semente entre atmosferas.")
+    print(f"\nFoguetes: {', '.join(p.name for p in selected_projects)}\nCenários: {', '.join(scenarios)}\nAtmosferas: {', '.join(atmospheres)}")
+    return main([
+        "--repo-root", str(root), "batch", *(p.name for p in selected_projects),
+        "--analysis", ("deterministic", "mc", "both")[mode],
+        "--scenarios", ",".join(scenarios), "--atmospheres", ",".join(atmospheres),
+        "--jobs", str(jobs), "--workers", str(workers), "--samples", str(samples),
+        "--profile", "debug",
+    ])

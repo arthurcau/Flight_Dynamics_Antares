@@ -19,7 +19,7 @@ setup(
     package_dir={"": "Solvers", "MAGI": "Solvers/Modelos/MAGI_Method", "magi": "Solvers/Modelos/MAGI_Method/magi"},
     packages=packages,
     python_requires=">=3.12",
-    package_data={"antares_fd.reporting": ["data/*.yaml"]},
+    package_data={"antares_fd.reporting": ["data/*.yaml"], "antares_fd.config": ["*.java"]},
     install_requires=[
         line.strip()
         for line in Path(__file__).with_name("requirements.txt").read_text().splitlines()

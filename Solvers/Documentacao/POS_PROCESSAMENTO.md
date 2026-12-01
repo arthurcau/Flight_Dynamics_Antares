@@ -4,6 +4,10 @@ Os comandos de voo determinístico, referência, replay e Monte Carlo geram
 uma galeria de figuras ao terminar. Não há GUI nem serviço adicional.
 O pós-processador usa os dados da execução e funciona sem rede.
 
+O comando `run` também gera uma [análise de flexão](VIBRACOES.md) quando há
+`config/vibration.yaml` habilitado, com galeria em `plots/vibracao/` e animação
+dos modos. A configuração estrutural e suas hipóteses acompanham a run.
+
 ```bash
 .venv/bin/python Projetos/simular.py run neblina_1
 .venv/bin/python Projetos/simular.py run neblina_1 --scenario ballistic --no-report

@@ -19,8 +19,8 @@ from antares_fd.config.exceptions import ConfigurationError
 MAX_BYTES = 16 * 1024 * 1024
 CYLINDERS = {"bodytube", "innertube", "tubecoupler", "centeringring", "bulkhead", "engineblock"}
 ASSEMBLIES = {"rocket", "stage"}
-EXTERNAL = {"nosecone", "bodytube", "transition", "trapezoidfinset", "ellipticalfinset"}
-SUPPORTED = CYLINDERS | ASSEMBLIES | {"masscomponent", "nosecone", "transition", "trapezoidfinset", "ellipticalfinset", "parachute", "shockcord", "railbutton", "launchlug"}
+EXTERNAL = {"nosecone", "bodytube", "transition", "trapezoidfinset", "ellipticalfinset", "freeformfinset"}
+SUPPORTED = CYLINDERS | ASSEMBLIES | EXTERNAL | {"masscomponent", "parachute", "shockcord", "railbutton", "launchlug"}
 
 
 def design_xml(content: bytes) -> bytes:
@@ -45,7 +45,14 @@ def design_xml(content: bytes) -> bytes:
     elif content.startswith(b"\x1f\x8b"):
         with gzip.GzipFile(fileobj=stream) as archive:
             content = archive.read(MAX_BYTES + 1)
-    if len(content) > MAX_BYTES or b"<!DOCTYPE" in content.upper() or b"<!ENTITY" in content.upper():
+    if len(content) > MAX_BYTES:
+        raise ValueError("XML com tamanho não permitido.")
+    try:
+        encoding = "utf-16" if content.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+        text = content.decode(encoding)
+    except UnicodeError as exc:
+        raise ValueError("XML deve usar UTF-8 ou UTF-16 com BOM.") from exc
+    if "\x00" in text or "<!DOCTYPE" in text.upper() or "<!ENTITY" in text.upper():
         raise ValueError("XML com DTD/entities ou tamanho não permitido.")
     return content
 
@@ -175,8 +182,21 @@ def parse_openrocket(content: bytes) -> dict:
             raise ValueError("IDs duplicados no documento OpenRocket.")
         ids.add(key)
         length = numeric(element, "length", numeric(element, "packedlength"))
-        if element.tag == "trapezoidfinset":
+        if element.tag == "railbutton":
+            # O referencial OpenRocket fica no centro inferior do botão.
+            # RailButton herda comprimento axial zero; altura/diâmetro não
+            # entram na referência middle/bottom do centro de contato.
+            length = 0.0
+        if element.tag in {"trapezoidfinset", "ellipticalfinset"}:
             length = numeric(element, "rootchord")
+        if element.tag == "freeformfinset":
+            try:
+                points = [float(p.get("x")) for p in element.findall("finpoints/point")]
+                # OpenRocket usa a corda de raiz (último - primeiro ponto),
+                # não a extensão máxima de uma ponta varrida para trás.
+                length = points[-1]-points[0] if len(points) >= 3 and all(math.isfinite(p) for p in points) else None
+            except (TypeError, ValueError):
+                length = None
         start = 0.0 if element.tag == "rocket" else absolute_start(element, parent_start, parent_length, previous_end, length)
         row = component_row(element, key, parent, start, length)
         if element.tag not in SUPPORTED:
@@ -197,7 +217,10 @@ def parse_openrocket(content: bytes) -> dict:
             child_end = visit(child, key, start, length, child_previous)
             if child.tag in EXTERNAL | ASSEMBLIES:
                 child_previous = child_end
-                if child_end is not None:
+                # Uma aleta ou carga interna pode ultrapassar o pai sem
+                # alterar seu comprimento nem a posição do próximo tubo.
+                # Somente assembleias sem comprimento próprio agregam filhos.
+                if child_end is not None and element.tag in ASSEMBLIES and length is None:
                     end = max(end or child_end, child_end)
         return end
     visit(rocket, None, 0, None, 0)

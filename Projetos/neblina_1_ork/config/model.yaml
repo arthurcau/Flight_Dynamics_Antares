@@ -1,0 +1,23 @@
+schema_version: 1
+model:
+  pending_import: false
+  source_format: OpenRocket
+  source_sha256: 3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca
+  stage: AS_FLOWN
+  stage_scope: source_physical_assembly
+  as_flown_evidence:
+    status: USER_CONFIRMED
+    record: sources/as_flown_confirmation.yaml
+    actual_simulation_configuration_id: null
+  preferred_reference:
+    simulation_name: Nominal_experimental
+    configuration_id: 9cc4a113-5d49-4cb5-a719-706d82a645ae
+    propulsion_origin: STATIC_FIRE_DERIVED_USER_IDENTIFIED
+    evidence: sources/propulsion_reference.yaml
+    trajectory_origin: OPENROCKET_SAVED_SIMULATION_NOT_OBSERVATION
+    actual_flown_motor_equivalence: NOT_ESTABLISHED
+  original_default_configuration_id: f77f3c57-1394-494b-b643-ff40d340cb46
+  validation_status: REFERENCE_ONLY
+  simulation_readiness: READY_WITH_DECLARED_ASSUMPTIONS
+  flight_validation_status: PENDING_REAL_FLIGHT_METADATA
+  completion_evidence: sources/completion.json

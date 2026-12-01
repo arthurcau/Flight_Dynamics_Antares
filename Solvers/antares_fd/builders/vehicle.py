@@ -172,6 +172,12 @@ def build_vehicle(vehicle_config, motor, project_dir: Path, *, verbose=True) -> 
             for field in ["top_radius", "bottom_radius", "length", "position"]:
                 if t.get(field) is None:
                     raise ConfigurationError(f"vehicle.tails requires {field}")
+            if t.get('type') == 'profile':
+                from antares_fd.builders.profile_tail import ProfileTail
+                surface = ProfileTail(t['top_radius'],t['bottom_radius'],t['length'],ref_dia/2,
+                                      cp_local_m=t['cp_local_m'],profile_points=t['profile_points'],name=t.get('name','ProfileTail'))
+                rocket.add_surfaces(surface,positions=t['position'])
+                continue
             rocket.add_tail(
                 top_radius=t.get("top_radius"),
                 bottom_radius=t.get("bottom_radius"),
@@ -226,6 +232,14 @@ def build_vehicle(vehicle_config, motor, project_dir: Path, *, verbose=True) -> 
                     cant_angle=f.get("cant_angle_deg", 0.0),
                     radius=radius
                 )
+            elif ftype == "freeform":
+                points = np.asarray(f.get("shape_points"), dtype=float)
+                if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 3
+                        or not np.isfinite(points).all() or not np.allclose(points[0], [0., 0.])
+                        or np.any(points[:, 1] < 0) or np.max(points[:, 1]) <= 0):
+                    raise ConfigurationError("vehicle.fin_sets freeform requires finite polygon from (0,0), with positive span")
+                rocket.add_free_form_fins(n=n, shape_points=[tuple(p) for p in points], position=pos,
+                                         cant_angle=f.get("cant_angle_deg", 0.), radius=radius)
             else:
                 raise ConfigurationError(f"Unsupported fin type: {ftype}")
             if f.get("airfoil", {}).get("enabled", False):

@@ -1,0 +1,29 @@
+schema_version: 1
+follow_up_reference_record: sources/propulsion_reference.yaml
+confirmation:
+  status: USER_CONFIRMED
+  scope: physical_assembly
+  recorded_at_utc: '2026-12-01T01:34:54Z'
+  source: Confirmação do usuário nesta conversa, após a inspeção do arquivo.
+  question: >-
+    O Neblina_v1.9.2.ork representa exatamente a montagem que voou na LASC 2026,
+    incluindo payload de 4 kg e recuperação, ou é uma versão de projeto?
+  answer: Representa a montagem que voou
+  event: LASC 2026
+  artifact:
+    name: Neblina_v1.9.2.ork
+    preserved_copy: sources/original.ork
+    sha256: 3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca
+  interpretation: >-
+    Este arquivo passa a ser a referência confirmada da montagem física que
+    voou, incluindo payload e recuperação. A confirmação não seleciona uma
+    das configurações de simulação existentes no arquivo nem torna a
+    conversão RocketPy completa ou experimentalmente validada.
+  actual_simulation_configuration_id: null
+  actual_flight_datetime_utc: null
+  validation_status: NOT_VALIDATED
+  remaining_questions:
+    - Identificar qual configuração de motor e sequência de recuperação corresponde ao voo.
+    - Reconciliar massa, CG e inércias com a fronteira de massa do motor RocketPy.
+    - Completar a representação do tail cone elipsoidal e a caracterização da propulsão.
+    - Confirmar instante, condições da rampa e perfil atmosférico do voo.

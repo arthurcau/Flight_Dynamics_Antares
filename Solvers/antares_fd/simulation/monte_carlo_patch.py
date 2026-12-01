@@ -110,6 +110,10 @@ def _transfer_rocket_components(rocket, stoch_rocket):
         elif isinstance(surface, EllipticalFins):
             stoch_rocket.add_elliptical_fins(StochasticEllipticalFins(surface), position=[position])
         elif isinstance(surface, Tail):
+            from antares_fd.builders.profile_tail import ProfileTail, StochasticProfileTail
+            if isinstance(surface,ProfileTail):
+                stoch_rocket.add_tail(StochasticProfileTail(surface),position=[position])
+                continue
             stoch_rocket.add_tail(StochasticTail(surface), position=[position])
         else:
             raise ConfigurationError(f"Unsupported stochastic surface: {type(surface).__name__}")

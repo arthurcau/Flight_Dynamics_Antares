@@ -37,7 +37,7 @@ def _dict_to_config_dict(d: Any) -> Any:
         return [_dict_to_config_dict(v) for v in d]
     return d
 
-def load_project_config(project_dir: Path) -> ProjectConfig:
+def load_project_config(project_dir: Path, *, environment_override: dict | None = None) -> ProjectConfig:
     """
     Loads all relevant YAML configuration files from a project directory
     and returns a unified ProjectConfig object.
@@ -82,8 +82,8 @@ def load_project_config(project_dir: Path) -> ProjectConfig:
         motor_config = _dict_to_config_dict(motor_raw.get("motor", motor_raw))
 
     environment_config = None
-    if (config_dir / "environment.yaml").exists():
-        env_raw = _load_yaml_file(config_dir / "environment.yaml")
+    if environment_override is not None or (config_dir / "environment.yaml").exists():
+        env_raw = {"environment": environment_override} if environment_override is not None else _load_yaml_file(config_dir / "environment.yaml")
         environment_config = _dict_to_config_dict(env_raw.get("environment", env_raw))
         if str(environment_config.get("type", "")).lower() == "external_profile":
             from .project import contained

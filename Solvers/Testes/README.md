@@ -52,6 +52,26 @@ O `pytest` usual continua disponível. Para uma execução manual com evidência
   --science-report=/tmp/antares-ciencia/scientific.json
 ```
 
+Os perfis rápido/científico incluem testes de seleção e lotes paralelos: limite
+de CPUs, processos isolados, falhas por método/projeto e preservação das entradas.
+O perfil científico também executa a CLI ISA real e importa o perfil no RocketPy.
+Workers falsos dos testes de orquestração não contam como validação de voo ou de
+provedores remotos; essa distinção está explicitada nos respectivos arquivos.
+
+A paridade CLI/GUI e o controle dos processos são testados em
+`unit/test_desktop_commands.py`, incluído na rotina offline, sem depender de
+Tkinter/display. Para os testes da janela real, execute em uma sessão desktop:
+
+```bash
+ANTARES_TEST_GUI=1 .venv/bin/python -m pytest -q Solvers/Testes/integration/test_desktop_gui.py
+```
+
+Esses testes constroem os 13 formulários, copiam comandos, executam verificações
+reais pela CLI, preservam o preenchimento e verificam fila/erros/logs. Sem a
+variável são explicitamente pulados na coleção completa, permitindo HPC sem Tk.
+Com `ANTARES_TEST_GUI=1`, Tk ou display ausente resulta em falha, sem aprovação
+simulada. As regras físicas continuam cobertas pela suíte científica comum.
+
 A rotina `verificar.py` acrescenta proveniência, verificação dos hashes e os
 relatórios HTML/JSON. Em ambientes que proíbem sockets/processos locais, os
 testes de multiprocessing podem falhar por restrição do ambiente. Não se deve
@@ -116,6 +136,8 @@ Referências:
 | Conjunto existente | O que protege | Limite da evidência |
 | --- | --- | --- |
 | `unit/test_components_platform.py` | Geometria, massa, tensores e importação OpenRocket | Não mede a montagem real |
+| `unit/test_design_import.py` | Unidades/posições ORK e CDX1, dados preservados, curvas e pendências | Leitura de arquivos reais não prova equivalência entre solvers |
+| `integration/test_design_import_flight.py` | Conversão dos dois formatos, construção RocketPy e voo de referência offline | Geometria e complemento são casos de teste, não validação de foguete real |
 | `unit/test_numerical_audit_fixes.py` | AGL/MSL, sinais, IDs, unidades e problemas de relatórios | Regressões de defeitos conhecidos |
 | `unit/test_external_atmospheric_profile.py` | Integridade, identidade, validade e snapshots | Não demonstra acurácia meteorológica |
 | `unit/test_scenarios_and_pairing.py` | Cenários explícitos e comparação por população comum | Não estima frequência real de falhas de hardware |

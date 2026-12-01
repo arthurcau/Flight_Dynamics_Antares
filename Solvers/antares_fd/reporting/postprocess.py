@@ -76,6 +76,7 @@ class Gallery:
         self.figures = []
         self.notes = list(notes)
         self.tables = []
+        self.animations = []
         self.label = f"{title} | SIMULAÇÃO | AGL: altura sobre a rampa; ASL: altitude do modelo"
 
     def add(self, stem, title, caption, draw, reason=None):
@@ -115,7 +116,10 @@ class Gallery:
         record = {"schema_version": VERSION, "title": self.title, "status": status,
                   "created_utc": datetime.now(timezone.utc).isoformat(),
                   "data_origin": "MODELED", "notes": self.notes,
-                  "figures": self.figures, "tables": self.tables}
+                  "figures": self.figures, "tables": self.tables, "animations": self.animations}
+        related = self.directory / "vibracao/index.html"
+        if related.is_file():
+            record["related_reports"] = ["vibracao/index.html"]
         write_json_atomic(record, self.directory / "manifest.json")
         sections = ["<!doctype html><html lang='pt-BR'><meta charset='utf-8'>",
                     "<meta name='viewport' content='width=device-width,initial-scale=1'>",
@@ -128,6 +132,11 @@ class Gallery:
         for note in self.notes:
             sections.append("<p>" + escape(note) + "</p>")
             markdown.extend([note, ""])
+        if related.is_file():
+            sections.append("<p><a href='vibracao/index.html'>Análise estrutural e animação dos modos de flexão</a></p>")
+        for media in self.animations:
+            sections.append(f"<article><h2>{escape(media['title'])}</h2><img src='{escape(media['file'], quote=True)}' alt='{escape(media['title'], quote=True)}'><p>{escape(media['caption'])}</p></article>")
+            markdown.extend([f"![{media['title']}]({media['file']})", "", media["caption"], ""])
         sections.append("<p>" + " ".join(f"<a href='{escape(name, quote=True)}'>{escape(name)}</a>" for name in self.tables) + "</p>")
         for row in self.figures:
             sections.append("<article><h2>" + escape(row["title"]) + "</h2>")

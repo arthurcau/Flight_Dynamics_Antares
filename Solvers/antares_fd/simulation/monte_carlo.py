@@ -32,7 +32,7 @@ from antares_fd.simulation.monte_carlo_resume import restore_jsonl_case_logs
 from antares_fd.simulation.uq_pipeline import finalize_campaign_analysis
 from antares_fd.simulation.scenarios import apply_scenario, SCENARIOS, NOMINAL
 
-from rocketpy import Flight, StochasticSolidMotor, StochasticRocket, StochasticFlight
+from rocketpy import Flight, StochasticSolidMotor, StochasticGenericMotor, StochasticRocket, StochasticFlight
 # Interface também utilizada por consumidores que instrumentam simulate.
 from rocketpy import MonteCarlo as MonteCarlo
 
@@ -291,7 +291,8 @@ def execute_monte_carlo(config, project_dir, *, workspace_root=None, archive_atm
     mot_cfg = mc_cfg.get("motor") or {}
     imp_std_factor = (mot_cfg.get("total_impulse_scale") or {}).get("std", 0.0)
 
-    stoch_motor = StochasticSolidMotor(
+    motor_stochastic_class = StochasticGenericMotor if str(config.motor.get('type','solid')).lower() == 'generic' else StochasticSolidMotor
+    stoch_motor = motor_stochastic_class(
         motor,
         total_impulse=(motor.total_impulse, motor.total_impulse * imp_std_factor) if imp_std_factor else None,
     )

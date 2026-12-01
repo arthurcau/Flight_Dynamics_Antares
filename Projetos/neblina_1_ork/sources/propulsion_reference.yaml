@@ -1,0 +1,47 @@
+schema_version: 1
+recorded_at_utc: '2026-12-01T01:44:27Z'
+evidence:
+  origin: USER_STATEMENT
+  source: Esclarecimento do usuário nesta conversa.
+  statement: >-
+    O Nominal flight -- Yaripo_2.1 é a ultima versão simulada do motor, porem
+    apenas simulada. O Nominal_experimental são os dados obtidos a partir do
+    teste estático real do motor. O mais proximo do voo é o experimental.
+source_design:
+  file: sources/original.ork
+  sha256: 3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca
+preferred_reference:
+  simulation_name: Nominal_experimental
+  configuration_id: 9cc4a113-5d49-4cb5-a719-706d82a645ae
+  motor_designation: Yaripo_teste__est_2
+  propulsion_origin: STATIC_FIRE_DERIVED_USER_IDENTIFIED
+  role: CLOSEST_AVAILABLE_PROPULSION_REFERENCE_TO_FLIGHT
+  trajectory_origin: OPENROCKET_SAVED_SIMULATION_NOT_OBSERVATION
+  actual_flown_motor_equivalence: NOT_ESTABLISHED
+  recovery_parameters: SELECTED_REFERENCE_NOT_INDEPENDENTLY_CONFIRMED
+alternative_reference:
+  simulation_name: Nominal Flight
+  configuration_id: fdebecb3-7ff1-4279-bd6e-a23eddc7d82c
+  motor_designation: Yaripo_2.1
+  propulsion_origin: SIMULATED_MOTOR_USER_IDENTIFIED
+  role: DESIGN_PREDICTION_COMPARISON
+  trajectory_origin: OPENROCKET_SAVED_SIMULATION_NOT_OBSERVATION
+candidate_thrust_file:
+  original_path: Projetos/neblina_1/motors/Yaripo_teste_est_2_2.eng
+  preserved_copy: sources/Yaripo_teste_est_2_2.candidate.eng
+  sha256: ed4dc403fbd0894dc718d61e831aca083d710326c91ae018cd8d71de6d7f8512
+  identification: DESIGNATION_MATCH_EXACT_FILE_VERSION_UNCONFIRMED
+  assigned_as_active_thrust_source: false
+  declared_propellant_mass_kg: 8.126
+  declared_total_motor_mass_kg: 6.587
+  header_status: INCONSISTENT_TOTAL_MASS_BELOW_PROPELLANT_MASS
+  last_tabulated_time_s: 6.586
+  experimental_cached_burnout_event_s: 8.277
+  burnout_time_difference_s: 1.691
+  automatic_time_shift_applied: false
+remaining_work:
+  - Identificar a versão exata da curva do ensaio e a definição do tempo zero; preservar o trecho de pressurização quando aplicável.
+  - Reconciliar os campos de massa do cabeçalho RASP com os registros do motor, sem inferir massa seca a partir do cabeçalho inconsistente.
+  - Confirmar a representatividade do ensaio para o motor efetivamente voado e suas incertezas.
+  - Confirmar separadamente disparos e atrasos de recuperação, instante do voo, atmosfera e propriedades de massa.
+validation_status: NOT_FLIGHT_VALIDATED

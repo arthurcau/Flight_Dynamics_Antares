@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "READY_WITH_DECLARED_ASSUMPTIONS",
+  "project": "neblina_1_ork",
+  "source_sha256": "3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca",
+  "simulation": "Nominal_experimental",
+  "launch_reference_project": "neblina_1",
+  "launch_reference_sha256": "e14a13f7454b798e945c83438e30da820a585acc1a9da2ab842135e66a8256ec",
+  "engine": {
+    "schema_version": 1,
+    "engine": "OpenRocket",
+    "engine_version": "24.12",
+    "source_sha256": "3526b8885384576f7c1462556c9c4e021fd33faa0acd7d1a75e919f740fe29ca",
+    "configuration_id": "9cc4a113-5d49-4cb5-a719-706d82a645ae",
+    "jar_sha256": "4959b72f52f5f607941e9722abbb7b7f0c4a38ebbbf84204a329db9f31c4f897",
+    "bridge_sha256": "8992d0a73a829802d36e2d0a5fb88b497a15767d1cd728192998a2a4f1c60282",
+    "reference_altitude_m": 495.0,
+    "aerodynamic_aoa_rad": 0.0,
+    "aerodynamic_reference": "OpenRocket ExtendedISAModel at the declared reference altitude",
+    "command": [
+      "/usr/bin/java",
+      "-Xmx768m",
+      "-Djava.awt.headless=true",
+      "-Djava.util.prefs.userRoot=/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/Resultados/conversao_20261201T135523Z_e39654/engine_export/preferences",
+      "--class-path",
+      "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/Resultados/conversao_completa_20261201/OpenRocket-24.12.jar",
+      "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Solvers/antares_fd/config/OpenRocketExport.java",
+      "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/sources/original.ork",
+      "9cc4a113-5d49-4cb5-a719-706d82a645ae",
+      "/home/arthur-cau/Documents/GitHub/Flight_Dynamics_Antares/Projetos/neblina_1_ork/Resultados/conversao_20261201T135523Z_e39654/engine_export",
+      "495.0"
+    ],
+    "processed_utc": "2026-12-01T13:55:30.081437+00:00",
+    "files": {
+      "structure.csv": "901dbdd1c743b616ce3001516606a3c81137e6b31cf7d6554e6395676d7f9d13",
+      "aerodynamics.csv": "e44a4db2b0b234080f7728621c03d1806d553d5c3ac17c59efb609a735ca394b",
+      "surfaces.csv": "007945288f1647c83d7c5ce4768327d8028c51c4d2215009964a8417a8725165",
+      "loader_warnings.txt": "3067d2a39ad2e291190fc7820eb8f0fded3b168d38d84c9b73516fac00a95605",
+      "shape_d16fe9ba-a127-4597-bc56-0a99630e2f01.csv": "27dbefccaa3e3ecc83379694bb95e966787546faf86e0ed8974d6d23a2296f19"
+    }
+  },
+  "reference": {
+    "name": "Nominal_experimental",
+    "config_id": "9cc4a113-5d49-4cb5-a719-706d82a645ae",
+    "data_origin": "OPENROCKET_SAVED_SIMULATION_NOT_OBSERVATION",
+    "source_status": "uptodate",
+    "burn_time_s": 8.277,
+    "motor_dry_mass_kg": 0.152,
+    "motor_wet_mass_kg": 8.278,
+    "propellant_mass_kg": 8.126000000000001,
+    "dimensions": {
+      "length": 0.52,
+      "diameter": 0.124
+    },
+    "source_time_step_s": 0.05,
+    "source_max_time_s": 1200.0,
+    "cached_summary": {
+      "maxaltitude": "3284.967",
+      "maxvelocity": "270.812",
+      "maxacceleration": "145.767",
+      "maxmach": "0.804",
+      "timetoapogee": "27.677",
+      "flighttime": "145.083",
+      "groundhitvelocity": "8.325",
+      "launchrodvelocity": "29.898",
+      "deploymentvelocity": "43.12",
+      "optimumdelay": "19.45"
+    },
+    "cached_conditions_xml": "<conditions>\n        <configid>9cc4a113-5d49-4cb5-a719-706d82a645ae</configid>\n        <launchrodlength>6.0</launchrodlength>\n        <launchintowind>false</launchintowind>\n        <launchrodangle>10.0</launchrodangle>\n        <launchroddirection>90.0</launchroddirection>\n        <windaverage>3.0</windaverage>\n        <windturbulence>0.10000000000000002</windturbulence>\n        <winddirection>4.71238898038469</winddirection>\n        <wind model=\"average\">\n          <speed>3.0</speed>\n          <direction>4.71238898038469</direction>\n          <standarddeviation>0.30000000000000004</standarddeviation>\n        </wind>\n        <wind model=\"multilevel\" altituderef=\"msl\">\n          <windlevel altitude=\"0.0\" speed=\"2.0\" direction=\"1.5707963267948966\" standarddeviation=\"0.2\" />\n        </wind>\n        <windmodeltype>Average</windmodeltype>\n        <launchaltitude>495.0</launchaltitude>\n        <launchlatitude>28.61</launchlatitude>\n        <launchlongitude>-80.6</launchlongitude>\n        <geodeticmethod>spherical</geodeticmethod>\n        <atmosphere model=\"isa\" />\n        <timestep>0.05</timestep>\n        <maxtime>1200.0</maxtime>\n      </conditions>\n      "
+  },
+  "structure": {
+    "mass_kg": 24.725020990919404,
+    "cg_m": 1.663983946635221,
+    "I11_kgm2": 18.86455446106377,
+    "I22_kgm2": 18.86455446106377,
+    "I33_kgm2": 0.0916913103178379
+  },
+  "mass_closure": {
+    "Mass": {
+      "cached_value": 33.003,
+      "converted_value": 33.0030209909194,
+      "difference": 2.099091940266362e-05,
+      "absolute_tolerance": 0.002,
+      "pass": true
+    },
+    "CG location": {
+      "cached_value": 1.859,
+      "converted_value": 1.8593308905264336,
+      "difference": 0.000330890526433647,
+      "absolute_tolerance": 0.0015,
+      "pass": true
+    },
+    "Longitudinal moment of inertia": {
+      "cached_value": 22.821,
+      "converted_value": 22.820688825530752,
+      "difference": -0.0003111744692496643,
+      "absolute_tolerance": 0.01,
+      "pass": true
+    },
+    "Rotational moment of inertia": {
+      "cached_value": 0.108,
+      "converted_value": 0.1076016263178379,
+      "difference": -0.0003983736821620981,
+      "absolute_tolerance": 0.002,
+      "pass": true
+    }
+  },
+  "motor_mass_max_difference_kg": 0.006259145950633815,
+  "launch_status": "planned",
+  "sampling_rate_hz": 100.0,
+  "sampling_origin": "ASSUMED_NUMERICAL",
+  "aerodynamics": {
+    "aoa_rad": 0,
+    "mach_interval": [
+      0.0,
+      3.0
+    ],
+    "reference_altitude_m": 495.0,
+    "power_on_equals_power_off": true,
+    "limitations": "Cd(Mach) em um estado ISA de referência, sem Reynolds/altitude variáveis nem correção de pluma."
+  },
+  "remaining_flight_metadata": [
+    "Data/hora real do voo",
+    "Rampa real e incertezas",
+    "Equivalência do ensaio com o motor voado",
+    "Incertezas físicas dos componentes/recuperação"
+  ],
+  "scientific_equivalence": "NOT_ESTABLISHED",
+  "original_import_record": "inputs/neblina_1_ork/sources/conversion.json"
+}

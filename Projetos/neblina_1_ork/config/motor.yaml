@@ -1,0 +1,30 @@
+schema_version: 1
+motor:
+  type: generic
+  thrust_source: motors/openrocket_cached_thrust.csv
+  burn_time: 8.277
+  chamber_radius: 0.062
+  chamber_height: 0.52
+  chamber_position: 0.26
+  propellant_initial_mass: 8.126000000000001
+  dry_mass: 0.152
+  dry_inertia:
+  - 0.0035711386666666665
+  - 0.0035711386666666665
+  - 0.000292144
+  center_of_dry_mass_position: 0.26
+  nozzle_position: 0.52
+  nozzle_radius: 0.0
+  coordinate_system_orientation: combustion_chamber_to_nozzle
+  interpolation_method: linear
+  reference:
+    configuration_id: 9cc4a113-5d49-4cb5-a719-706d82a645ae
+    simulation_name: Nominal_experimental
+    data_origin: OPENROCKET_SAVED_SIMULATION_NOT_OBSERVATION
+    evidence: sources/completion.json
+  assumptions:
+  - Inércias de motor/propelente usam cilindro uniforme com envelope do motor OpenRocket.
+  - 'nozzle_radius=0 é parâmetro desativado: não há correção de empuxo por pressão
+    de saída.'
+  - Massa seca é o resíduo da tabela de motor; a carcaça modelada como componente
+    já está na estrutura.

@@ -13,7 +13,7 @@ from antares_fd.config.exceptions import ConfigurationError
 from antares_fd.config.components import mass_properties, number, validate_components
 
 
-def validate_project(root: Path, project_id: str, *, direct: bool = False) -> dict:
+def validate_project(root: Path, project_id: str, *, direct: bool = False, environment_override: dict | None = None) -> dict:
     """Liste erros e avisos de um projeto sem adquirir atmosfera nem integrar voo.
 
     Campos desconhecidos da versão futura são rejeitados pelo schema_version;
@@ -32,6 +32,8 @@ def validate_project(root: Path, project_id: str, *, direct: bool = False) -> di
     for name, document in config.items():
         if str(document.get("schema_version", "1")) not in {"1", "1.0"}:
             issue(name + ".schema_version", "Versão não suportada; faça migração explícita.")
+    if environment_override is not None:
+        config["environment"] = {"schema_version": 1, "environment": environment_override}
     sections = {}
     for name in ("vehicle", "motor", "launch", "recovery", "environment"):
         document = config.get(name, {})
@@ -108,9 +110,12 @@ def validate_project(root: Path, project_id: str, *, direct: bool = False) -> di
             issue("vehicle." + section, "Recurso ainda não suportado pelo builder; registre a massa no inventário.")
     if vehicle.get("staging", {}).get("enabled"):
         issue("vehicle.staging", "Separação de estágios exige modelo de evento não implementado.")
-    for key in ("dry_mass", "grain_number", "grain_density", "grain_outer_radius", "grain_initial_height", "nozzle_radius", "throat_radius"):
+    generic = str(motor.get("type", "solid")).lower() == "generic"
+    positive = ("chamber_radius", "chamber_height", "propellant_initial_mass") if generic else ("dry_mass", "grain_number", "grain_density", "grain_outer_radius", "grain_initial_height", "nozzle_radius", "throat_radius")
+    nonnegative = ("dry_mass", "nozzle_radius", "chamber_position", "center_of_dry_mass_position") if generic else ("center_of_dry_mass_position", "grains_center_of_mass_position", "grain_separation", "grain_initial_inner_radius")
+    for key in positive:
         scalar(motor, key, "motor", 1e-12)
-    for key in ("center_of_dry_mass_position", "grains_center_of_mass_position", "grain_separation", "grain_initial_inner_radius"):
+    for key in nonnegative:
         scalar(motor, key, "motor", 0)
     if isinstance(motor.get("grain_number"), (int, float)) and not isinstance(motor["grain_number"], bool):
         if int(motor["grain_number"]) != motor["grain_number"]:
@@ -185,16 +190,51 @@ def validate_project(root: Path, project_id: str, *, direct: bool = False) -> di
     if not isinstance(model.get("stage", "DESIGN"), str) or model.get("stage", "DESIGN") not in {"DESIGN", "AS_BUILT", "AS_FLOWN"}:
         issue("model.stage", "Estado de modelo inválido.")
     if model.get("pending_import"):
-        issue("model.pending_import", "Importação OpenRocket precisa de revisão antes da simulação.")
+        issue("model.pending_import", "Importação de projeto contém recursos pendentes; consulte sources/conversion.json antes da simulação.")
     if not any(row["severity"] == "error" for row in issues):
         try:
             from antares_fd.config import load_project_config
             from antares_fd.builders import build_motor, build_vehicle
-            parsed = load_project_config(project)
+            parsed = load_project_config(project, environment_override=environment_override)
             motor_model = build_motor(parsed.motor, project)
             build_vehicle(parsed.vehicle, motor_model, project, verbose=False)
         except (ConfigurationError, ValueError, TypeError, KeyError, AttributeError, OSError, IndexError) as exc:
             issue("builders", "Entradas locais rejeitadas antes da aquisição meteorológica: " + str(exc))
     return {"valid": not any(row["severity"] == "error" for row in issues), "issues": issues,
             "project": project.name}
+
+
+def format_project_issues(validation: dict, project: Path) -> str:
+    """Explique bloqueios em grupos, mantendo o diagnóstico completo separado.
+
+    Um arquivo importado não é promovido a foguete executável para esconder
+    ausências. A mensagem aponta o relatório de conversão e a inspeção já existente.
+    """
+    errors = [row for row in validation["issues"] if row["severity"] == "error"]
+    lines = [f"{project.name}: entradas incompletas; nenhuma simulação foi iniciada."]
+    groups = (("Massa, CG e inércias", ("vehicle.mass_properties", "components")),
+              ("Motor e montagem", ("motor", "vehicle.motor_mount")),
+              ("Arrasto", ("vehicle.drag",)), ("Local, rampa e data", ("launch",)),
+              ("Recuperação", ("recovery",)), ("Atmosfera", ("environment",)))
+    shown = set()
+    for title, prefixes in groups:
+        rows = [r for r in errors if r["path"].startswith(prefixes)]
+        if rows:
+            lines.append(f"  - {title}: " + ", ".join(dict.fromkeys(r["path"] for r in rows)))
+            shown.update(r["path"] for r in rows)
+    for row in errors:
+        if row["path"] not in shown:
+            lines.append(f"  - {row['path']}: {row['message']}")
+    conversion = project / "sources/conversion.json"
+    if conversion.is_file():
+        import json
+        try:
+            for item in json.loads(conversion.read_text(encoding="utf-8")).get("blockers", []):
+                lines.append("  - Conversão: " + str(item))
+        except (OSError, ValueError):
+            pass  # o erro de validação permanece explícito; o resumo é auxiliar
+        lines.append("Relatório da importação: " + str(conversion))
+    lines.append("Diagnóstico completo: simular.py check " + project.name)
+    lines.append("Complete esses dados antes de executar; selecionar outra atmosfera não resolve lacunas do foguete.")
+    return "\n".join(lines)
 
