@@ -1,0 +1,13 @@
+ID,GRUPO,GRANDEZA_OU_ARQUIVO,VALOR_OU_CAMINHO,UNIDADE,REFERENCIAL,ORIGEM,REVISAO,FREQUENCIA_OU_CONDICAO,INCERTEZA_E_METODO,RESPONSAVEL,REVISOR,STATUS,OBSERVACAO
+D01,Veiculo,Geometria axial e diâmetros,,,,,,,,,,PENDENTE,Depende do desenho congelado
+D02,Veiculo,Massa seca e centro de massa,,,,,,,,,,PENDENTE,Registrar configuração e método de medição
+D03,Veiculo,Tensor de inércia,,,,,,,,,,PENDENTE,Registrar eixos e configuração de massa
+D04,Aerodinamica,Coeficientes e domínio de validade,,,,,,,,,,PENDENTE,Declarar método de obtenção e extrapolação
+D05,Propulsao,Curva de empuxo e impulso,,,,,,,,,,PENDENTE,Guardar bruto do ensaio e identificação do motor
+D06,Propulsao,Massa de propelente e posição do motor,,,,,,,,,,PENDENTE,Registrar configuração as-built
+D07,Recuperacao,Eventos e condições de acionamento,,,,,,,,,,PENDENTE,Revisão com recuperação e aviônica
+D08,Recuperacao,CdS e massa por dispositivo,,,,,,,,,,PENDENTE,Registrar ensaio ou fonte
+D09,Lancamento,Local orientação e guia,,,,,,,,,,PENDENTE,Registrar medição e origem do azimute
+D10,Atmosfera,Perfil vertical com validade temporal e espacial,,,,,,,,,,PENDENTE,Fonte pode mudar com MAGI em C
+D11,Telemetria,Arquivos brutos relógio e calibração,,,,,,,,,,PENDENTE,Preservar bytes originais
+D12,Missao,Categoria e casos aplicáveis,,,,,,,,,,PENDENTE,Conferir regulamento 2027
